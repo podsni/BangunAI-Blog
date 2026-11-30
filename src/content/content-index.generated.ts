@@ -3296,6 +3296,28 @@ export const articleMeta = [
     "readingTime": 47
   },
   {
+    "path": "./articles/peringatan-pemimpin-karismatik-panduan-lengkap-enam-buku-dune-quinns-ideas.mdx",
+    "slug": "peringatan-pemimpin-karismatik-panduan-lengkap-enam-buku-dune-quinns-ideas",
+    "title": "Peringatan untuk Pemimpin Karismatik: Panduan Lengkap Enam Buku Dune — Quinn's Ideas",
+    "summary": "Quinn's Ideas merangkum seluruh enam novel asli Frank Herbert dalam satu perjalanan sepanjang hampir delapan jam: dari rempah Arrakis dan naiknya Paul Atreides, ke Dune Messiah dan Children of Dune, tirani Leto II, hingga Heretics, Chapterhouse, dan akhir yang sengaja dibiarkan terbuka. Artikel ini menelusuri panduan itu bagian demi bagian, dan menutup pada peringatan yang menjadi tulang punggung seri ini: pemimpin karismatik seharusnya datang dengan label bahaya.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "quinns-ideas",
+      "dune",
+      "frank-herbert",
+      "paul-atreides",
+      "leto-ii",
+      "bene-gesserit",
+      "golden-path",
+      "mesias",
+      "science-fiction",
+      "chapterhouse"
+    ],
+    "date": "2026-12-01T16:00:00",
+    "readingTime": 40
+  },
+  {
     "path": "./articles/pikiran-kriminal-gwen-adshead-kriminologi-psikologi-kekerasan-dan-pikiran-menyimpang.mdx",
     "slug": "pikiran-kriminal-gwen-adshead-kriminologi-psikologi-kekerasan-dan-pikiran-menyimpang",
     "title": "Pikiran Kriminal: Hubungan Kriminologi, Psikologi, Kekerasan, dan Pikiran Menyimpang — Analisis Mendalam Kuliah Prof. Gwen Adshead",

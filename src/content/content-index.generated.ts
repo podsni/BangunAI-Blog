@@ -3019,6 +3019,28 @@ export const articleMeta = [
     "readingTime": 34
   },
   {
+    "path": "./articles/nate-soares-90-persen-kepunahan-ai-hipotesis-riemann-diary-of-a-ceo.mdx",
+    "slug": "nate-soares-90-persen-kepunahan-ai-hipotesis-riemann-diary-of-a-ceo",
+    "title": "Nate Soares: Kalau Kita Tidak Mengubah Arah, Peluang AI Membunuh Semua Orang Lebih dari 90% — Hipotesis Riemann, Laporan yang Disembunyikan, dan Jendela 6 sampai 18 Bulan",
+    "summary": "Dua bulan setelah debat empat ahli, Nate Soares kembali ke The Diary of a CEO. Ia menilai, kalau pengembangan AI tidak dihentikan, peluang kepunahan manusia lebih dari 90%, dan ancaman itu bisa muncul dalam 6 sampai 18 bulan. Artikel ini membedah lima kartunya: terobosan matematika, perbaikan diri rekursif, pikiran alien kotak hitam, jalur menuju kemandirian mesin, dan perubahan politik yang menurutnya masih memberi harapan.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "nate-soares",
+      "ai",
+      "superintelligence",
+      "alignment",
+      "risiko-eksistensial",
+      "hipotesis-riemann",
+      "perbaikan-diri-rekursif",
+      "diary-of-a-ceo",
+      "miri",
+      "sam-altman"
+    ],
+    "date": "2026-12-01T08:00:00",
+    "readingTime": 70
+  },
+  {
     "path": "./articles/negara-hukum-demokrasi-dan-mengapa-indonesia-bisa-tampak-demokratis-tetapi-tetap-rapuh-secara-substantif.mdx",
     "slug": "negara-hukum-demokrasi-dan-mengapa-indonesia-bisa-tampak-demokratis-tetapi-tetap-rapuh-secara-substantif",
     "title": "Negara Hukum, Demokrasi, dan Mengapa Indonesia Bisa Tampak Demokratis tetapi Tetap Rapuh secara Substantif",

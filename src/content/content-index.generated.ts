@@ -3914,6 +3914,28 @@ export const articleMeta = [
     "readingTime": 36
   },
   {
+    "path": "./articles/stop-stay-feel-finish-send-psikologi-cerita-video-viral-tuan-le.mdx",
+    "slug": "stop-stay-feel-finish-send-psikologi-cerita-video-viral-tuan-le",
+    "title": "Stop, Stay, Feel, Finish, Send: Psikologi di Balik Video yang Sulit Dilewati, menurut Tuan Le",
+    "summary": "Dalam artikel X berjudul A Masterclass On The Psychology Behind Addictive Storytelling, Tuan Le, pendiri agen video ShortsCut di Toronto, merangkum lima langkah yang menurutnya dilewati setiap video viral: Stop, Stay, Feel, Finish, dan Send. Artikel ini merangkum seluruh tulisannya, termasuk contoh restoran Jepang, Buldak, dan Stan, lalu memisahkan klaim pandangannya dari temuan studi yang ia kutip: efek paparan belaka, teori celah informasi, transportasi naratif, coupling saraf, busur emosi, dan penelitian berbagi artikel New York Times.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "tuan-le",
+      "shortscut",
+      "storytelling",
+      "psikologi",
+      "video-viral",
+      "tiktok",
+      "buldak",
+      "jonah-berger",
+      "mere-exposure",
+      "narrative-transportation"
+    ],
+    "date": "2026-12-01T20:00:00",
+    "readingTime": 27
+  },
+  {
     "path": "./articles/sun-tzu-seni-perang-panduan-lengkap-13-bab-strategi-abadi.mdx",
     "slug": "sun-tzu-seni-perang-panduan-lengkap-13-bab-strategi-abadi",
     "title": "Sun Tzu: Seni Perang — Panduan Lengkap 13 Bab Strategi Abadi",

@@ -2414,6 +2414,28 @@ export const articleMeta = [
     "readingTime": 75
   },
   {
+    "path": "./articles/jebakan-madu-chip-ai-batas-pengakuan-kiriakou-aliia-roza-jensen-huang-diary-of-a-ceo.mdx",
+    "slug": "jebakan-madu-chip-ai-batas-pengakuan-kiriakou-aliia-roza-jensen-huang-diary-of-a-ceo",
+    "title": "Jebakan Madu, Chip AI, dan Batas Pengakuan: John Kiriakou, Aliia Roza, dan Kasus Jensen Huang di The Diary of a CEO",
+    "summary": "Dalam The Diary of a CEO, mantan perwira CIA John Kiriakou dan Aliia Roza, yang menggambarkan dirinya sebagai mantan operatif Rusia, membahas laporan honeypot terhadap CEO Nvidia Jensen Huang, lalu membedah teknik riset, love bombing, rekayasa sosial, jangkar, isolasi, dan life under deep cover. Artikel ini merangkum seluruh percakapan itu, dan memisahkan klaim di meja rekaman dari apa yang bisa dicek ke sumber primer: pengakuan perselingkuhan, angka pembelian chip, penyelidikan dewan, pengunduran diri, dan pemulihan jabatan.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "the-diary-of-a-ceo",
+      "steven-bartlett",
+      "john-kiriakou",
+      "aliia-roza",
+      "jensen-huang",
+      "nvidia",
+      "honeypot",
+      "cia",
+      "spionase",
+      "chip-ai"
+    ],
+    "date": "2026-12-01T18:00:00",
+    "readingTime": 40
+  },
+  {
     "path": "./articles/jensen-huang-nvidia-dari-geforce-cuda-hingga-pabrik-ai-dan-masa-depan-komputasi.mdx",
     "slug": "jensen-huang-nvidia-dari-geforce-cuda-hingga-pabrik-ai-dan-masa-depan-komputasi",
     "title": "Jensen Huang, NVIDIA: Dari GeForce, CUDA, hingga Pabrik AI dan Masa Depan Komputasi",

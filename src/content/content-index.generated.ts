@@ -2647,6 +2647,28 @@ export const articleMeta = [
     "readingTime": 54
   },
   {
+    "path": "./articles/ketika-kiamat-menjadi-horor-jin-dajjal-segitiga-bermuda-reading-chamber-halloween.mdx",
+    "slug": "ketika-kiamat-menjadi-horor-jin-dajjal-segitiga-bermuda-reading-chamber-halloween",
+    "title": "Ketika Kiamat Menjadi Horor: Jin, Dajjal, Segitiga Bermuda, dan Kiamat yang Kita Bawa Sendiri — Spesial Halloween The Reading Chamber",
+    "summary": "Dalam episode Halloween 2026, Pramudya A. Oktavinanda dan Prasetya Dwicahya membedah rasa takut akan akhir zaman lewat tumpukan buku: dari Dialog dengan Jin Muslim dan Dajjal di Segitiga Bermuda, ke enam kepunahan massal, cerita kiamat sepanjang sejarah, populisme, hingga kisah horor Jepang dalam Kwaidan. Artikel ini membedah percakapan itu bagian demi bagian, dan menutup pada satu kesimpulan episode tersebut: kiamat yang paling menakutkan adalah yang kita bawa sendiri.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "the-reading-chamber",
+      "pramudya-a-oktavinanda",
+      "prasetya-dwicahya",
+      "kiamat",
+      "dajjal",
+      "jin",
+      "halloween",
+      "kwaidan",
+      "kepunahan-massal",
+      "populisme"
+    ],
+    "date": "2026-12-01T10:00:00",
+    "readingTime": 54
+  },
+  {
     "path": "./articles/kita-belum-di-perang-dunia-iii-mearsheimer-tatanan-dunia-runtuh.mdx",
     "slug": "kita-belum-di-perang-dunia-iii-mearsheimer-tatanan-dunia-runtuh",
     "title": "Kita Belum di Perang Dunia III — John Mearsheimer Menjelaskan Tatanan Dunia yang Sedang Runtuh",

@@ -2627,6 +2627,28 @@ export const articleMeta = [
     "readingTime": 67
   },
   {
+    "path": "./articles/kenapa-orang-baik-selalu-kalah-belajar-politik-dari-game-of-thrones-reading-chamber.mdx",
+    "slug": "kenapa-orang-baik-selalu-kalah-belajar-politik-dari-game-of-thrones-reading-chamber",
+    "title": "Kenapa Orang Baik Selalu Kalah? Belajar Politik dari Game of Thrones — The Reading Chamber",
+    "summary": "Dalam episode pembuka seri lomba esai The Reading Chamber, Pramudya A. Oktavinanda dan Prasetya Dwicahya membedah kenapa Game of Thrones terasa seperti dunia nyata: kematian yang permanen, tidak ada pahlawan yang jelas, dan setiap keputusan membawa konsekuensi. Dari Ned Stark yang dipenggal, Littlefinger dengan chaos is a ladder, Cersei dengan power is power, hingga tiga hal yang menurut mereka dibutuhkan pemimpin: empati, ambisi, dan kompetensi.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "the-reading-chamber",
+      "pramudya-a-oktavinanda",
+      "prasetya-dwicahya",
+      "game-of-thrones",
+      "george-rr-martin",
+      "ned-stark",
+      "littlefinger",
+      "cersei",
+      "politik",
+      "public-choice"
+    ],
+    "date": "2026-12-01T12:00:00",
+    "readingTime": 35
+  },
+  {
     "path": "./articles/kesepian-hukum-dan-psikologi-jw-freiberg-membaca-kasus-hukum-dengan-empati.mdx",
     "slug": "kesepian-hukum-dan-psikologi-jw-freiberg-membaca-kasus-hukum-dengan-empati",
     "title": "Kesepian, Hukum, dan Psikologi: Membaca Kasus Hukum dengan Empati ala J.W. Freiberg",
@@ -3511,6 +3533,28 @@ export const articleMeta = [
     "date": "2026-01-28T11:00:00",
     "readingTime": 10,
     "featured": true
+  },
+  {
+    "path": "./articles/red-wedding-pengkhianatan-tywin-lannister-esai-game-of-thrones-reading-chamber.mdx",
+    "slug": "red-wedding-pengkhianatan-tywin-lannister-esai-game-of-thrones-reading-chamber",
+    "title": "Red Wedding: Bagaimana Pengkhianatan Mengubah Tatanan Politik Westeros? — The Reading Chamber",
+    "summary": "Lanjutan seri Game of Thrones di The Reading Chamber. Pramudya A. Oktavinanda dan Prasetya Dwicahya membedah Red Wedding dengan kacamata game theory dan ekonomi politik: guest right yang dilanggar, insentif Frey dan Bolton, kenapa Tywin memilih pengkhianatan di pesta pernikahan, harga kepercayaan, Iron Bank, sampai pengumuman pemenang lomba esai dan temuan bahwa banyak esai ditulis dengan bantuan AI.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "the-reading-chamber",
+      "pramudya-a-oktavinanda",
+      "prasetya-dwicahya",
+      "game-of-thrones",
+      "red-wedding",
+      "tywin-lannister",
+      "game-theory",
+      "ekonomi-politik",
+      "dictators-handbook",
+      "lomba-esai"
+    ],
+    "date": "2026-12-01T14:00:00",
+    "readingTime": 28
   },
   {
     "path": "./articles/richard-powers-proses-menulis-pemenang-pulitzer.mdx",

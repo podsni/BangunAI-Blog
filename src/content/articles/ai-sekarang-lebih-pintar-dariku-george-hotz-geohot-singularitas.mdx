@@ -1,0 +1,270 @@
+---
+title: "\"AI Sekarang Lebih Pintar dariku\": George Hotz Melihat Model Melampauinya, lalu Memandang Singularitas dengan Lebih Serius"
+slug: ai-sekarang-lebih-pintar-dariku-george-hotz-geohot-singularitas
+summary: "Pada 30 November 2026, George Hotz menulis di blog the singularity is nearer bahwa untuk pertama kalinya ia melihat model AI mengunggulinya pada micro pemrograman, penulisan kernel GPU, dan pembangunan server. Artikel ini merangkum seluruh esainya, termasuk grafik log-perplexity OpenAI dan doa di penutup, lalu memisahkan pengalamannya di bengkel tinygrad dari klaim laboratorium, kompetensi yang ia tautkan, dan apa yang belum bisa dikonfirmasi secara independen."
+type: article
+category: Refleksi
+tags: [george-hotz, geohot, tinygrad, singularitas, ai-safety, gpt-6, gemini-neon, claude-fable, kimi, perplexity, rsi]
+date: "2026-12-02T01:00:00"
+readingTime: 27
+---
+
+> *"It's one thing to know this will happen eventually, it's another to see it happen now."*
+>
+> — Satu hal mengetahui ini akan terjadi suatu saat, hal lain melihatnya terjadi sekarang.
+>
+> — George Hotz, *AI is Now Smarter than Me*.
+
+* * *
+## 🌍 Pengantar: Sebuah Esai Pendek, Beberapa Tautan Berat, dan Satu Pergeseran Nada
+
+Pada 30 November 2026, George Hotz, yang lebih dikenal sebagai **geohot**, menerbitkan esai berjudul [*AI is Now Smarter than Me*](https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html) di blognya, *the singularity is nearer*. Tulisannya pendek, tetapi hampir setiap kalimat membawa tautan: tugas kuliah, pull request, papan peringkat, makalah, dan dua postingan X. Saya merangkum seluruh esai itu, termasuk kedua gambar yang ia sisipkan, lalu meneliti klaim dan rujukan yang ia pasang.
+
+Hotz bukan pengamat dari luar. Ia meretas kunci iPhone pertama kali pada 2007, ketika usianya 17 tahun, kemudian dikenal karena kerja pada PlayStation 3, perusahaan mengemudi otonom **comma.ai**, kerangka deep learning **tinygrad**, dan perusahaan perangkat **tiny corp**. Ia lahir 2 Oktober 1989. Ketika esai ini terbit, ia berusia 37 tahun, dan, menurut tulisannya sendiri, sedang berada di Istanbul.
+
+Blog itu sudah lama memakai nama yang meminjam nada dari Ray Kurzweil, dan di kaki halamannya ia menulis, agak mencela diri sendiri, bahwa ini rumah bagi "gagasan yang kurang diteliti, yang tetap saja sering kuulang." Beberapa tulisannya yang lebih lama, termasuk *There is no hard takeoff* pada Agustus 2023, terdengar lebih skeptis terhadap lonjakan mendadak. Esai baru ini nadanya berbeda: ia masih tidak yakin apa yang ada di seberang, tetapi ia berkata pengalamannya sekarang membuatnya lebih serius memandang keselamatan AI, dan lebih takut pada perbaikan diri rekursif serta *singleton*.
+
+<Callout type="info" title="📌 Cara membaca artikel ini">
+Keunggulan model atas Hotz pada tugas-tugas spesifik adalah kesaksiannya, dilengkapi tautan ke tugas, repositori, dan situs yang ia bangun atau pakai. Itu bukan hasil uji buta yang saya ulang sendiri. Grafik log-perplexity di tengah esainya berasal dari tulisan resmi Jakub Pachocki di OpenAI, 22 November 2026, dan harus dibaca sebagai data internal perusahaan itu, lengkap dengan label kemampuan yang masih perlu dipisahkan dari pengakuan komunitas matematika. Klaim pihak ketiga yang ia tautkan, misalnya soal pemecah SAT "tercepat di dunia," saya biarkan sebagai klaim, bukan sebagai rekor yang sudah diverifikasi.
+</Callout>
+
+```mermaid
+flowchart LR
+  A["GPT-6.2 Astra:<br/>micro pemrograman<br/>dan tugas 10-411"] --> D["Hotz: ini bukan lagi<br/>sekadar ramalan"]
+  B["Gemini 4 Neon:<br/>kernel GPU<br/>di tinygrad"] --> D
+  C["Claude Fable 5.2<br/>plus beberapa Opus:<br/>server freegpt.party"] --> D
+  D --> E["Keselamatan, RSI,<br/>dan singularitas<br/>terasa lebih dekat"]
+```
+
+* * *
+## ⌨️ Bagian 1: Astra 6.2, "Programming Micro," dan Tugas Minggu Pertama 10-411
+
+Kalimat pembuka esai itu langsung ke contoh. **Astra 6.2**, kata Hotz, adalah model pertama yang ia lihat mengunggulinya pada *programming micro*. Ia menjelaskan "micro" dalam arti permainan video: untuk seblok kode kecil, model itu sering menulis solusi yang lebih baik daripada yang akan ia tulis.
+
+Tautan di frasa itu menuju [go/codegolf benchmark](https://bjin.github.io/go-codegolf-benchmark/#leaderboard), papan peringkat yang disusun seseorang yang dahulu bermain code golf di Google pada 2015. Di situ, 32 soal lama dilombakan lagi: setiap model mendapat 30 menit per soal, di delapan bahasa, dan yang diukur adalah kependekan kode yang lulus tes, bukan sekadar apakah kode itu berjalan. Menurut papan itu, **GPT-6.2 Astra** adalah model frontier pertama yang melampaui rekor manusia Google 2015 pada skor gabungan JavaScript, Python, dan C++: 92,265 persen, dibanding 87,533 persen untuk manusia. Ia unggul di ketiga bahasa itu, meski manusia masih memegang 14 dari 96 sel.
+
+Jadi, "Astra 6.2" dalam esai Hotz merujuk pada **GPT-6.2 Astra**, model frontier OpenAI yang diumumkan 17 November 2026. Papan code golf itu mendukung kesan bahwa model ini, pada tugas "tulis kode sesingkat mungkin yang tetap benar," memang melewati standar manusia yang sangat ketat. Itu bukan tes yang sama dengan "menulis sistem besar," dan bukan tes yang dijalankan Hotz sendiri.
+
+Tes yang ia jalankan ada di kalimat berikutnya. Ia meminta "semua model" mengerjakan tugas minggu pertama **10-411**. Astra, katanya, satu-satunya yang gagal pada **nol** tes tersembunyi, dan kodenya sepertiga panjang kode Kimi, Opus, atau GLM.
+
+Apa itu 10-411? Tautannya menuju [10-411.com](https://10-411.com/), situs mata kuliah *Compilers for Machine Learning* di Carnegie Mellon University, musim semi 2027. Instruktur yang tertulis adalah George Hotz sendiri, dengan asisten Yagneek Patlola. Silabusnya masih bertanda draf. Kuliah pertama direncanakan 20 Januari 2027. Minggu pertama membahas UOps dan *rewrites*: graf yang di-hash-cons, operasi elementwise, lambda calculus, dan pemeriksaan batas. Tes minggu itu jatuh tempo 25 Januari 2027. Prasyaratnya 15-213 dan 10-301.
+
+Ini konteks yang penting. Hotz tidak sedang mengomentari tugas orang lain dari jauh. Ia menguji model pada tugas minggu pertama mata kuliah yang ia sendiri rancang, yang belum dimulai. Saya tidak melihat berkas tugas atau log autograder yang ia pakai, jadi angka "nol tes tersembunyi gagal" dan "sepertiga panjangnya" tetap merupakan laporan dari pengajarnya, bukan hasil yang saya ulang. Kebijakan mata kuliah itu sendiri, menariknya, melarang AI menulis atau menulis ulang implementasi kompiler mahasiswa. Tes yang ia ceritakan di blog adalah eksperimennya, bukan cara resmi mahasiswa boleh menyelesaikan tugas.
+
+Kimi, Opus, dan GLM yang ia bandingkan, dalam lanskap November 2026, paling alami dibaca sebagai model dari Moonshot (**Kimi**), Anthropic (**Opus**, yang mungkin Opus 5.5 atau keluarga Opus secara umum), dan Zhipu (**GLM**, lewat z.ai). Ia tidak merinci versi tepat pada kalimat itu.
+
+* * *
+## ⚙️ Bagian 2: Gemini Neon, "Slopkernels," dan Server yang Dibangun Fable
+
+Contoh kedua adalah penulisan kernel GPU. **Gemini Neon**, kata Hotz, bisa mengunggulinya di bidang itu, dan ini model pertama yang mampu. Model itu, katanya, sedang asyik "menggerinda" di **slopkernels**. Pencarian kernel yang dahsyat, yang sejak dulu ia bayangkan di dalam tinygrad, "ternyata hanya sebuah LLM."
+
+Gemini Neon, dalam peluncuran Google November 2026, adalah **Gemini 4 Neon**, dirilis 18 November. Dalam keluarga Gemini 4, Google menempatkan **Carbon** sebagai model terkuat untuk tugas tersulit, **Hydrogen** sebagai model harian yang cepat, dan Neon di antaranya. Argon, model Gemini 4 yang lebih awal, masih disebut pilihan yang pas untuk sebagian besar rekayasa perangkat lunak. Jadi Neon bukan, menurut peta resmi Google, puncak tumpukan mereka. Klaim Hotz lebih sempit dan lebih personal: pada penulisan kernel GPU, inilah model pertama yang mengunggulinya.
+
+Tautan *slopkernels* menuju [pull request #19665](https://github.com/tinygrad/tinygrad/pull/19665) di repositori tinygrad. Judulnya: *slopkernels: optimize RDNA3/RDNA4 quant GEMM, MoE, flash attn, GDN, and mHC kernels*. Pembuatnya adalah akun **geohot**. PR itu dibuka 30 November 2026 pukul 11.39 UTC, dan digabungkan ke `master` 13 menit kemudian, pukul 11.52 UTC, pada hari yang sama dengan esai blog. Isinya sembilan komit, empat berkas diubah, 1.691 baris bertambah, 707 baris dihapus. Tidak ada deskripsi panjang di badan PR. RDNA3 dan RDNA4 adalah arsitektur GPU AMD. Nama "slopkernels" dan cabang `slopkernels-perf-grind` selaras dengan nada Hotz: kernel yang digertak sampai kinerjanya naik, kemungkinan besar dengan bantuan model. Saya tidak membuka setiap komit untuk memisahkan mana yang ditulis manusia dan mana yang ditulis model. Yang bisa dikatakan: pada hari ia mengumumkan bahwa Neon mengunggulinya di kernel, sebuah PR kernel AMD yang ia sendiri bawa memang masuk ke tinygrad.
+
+Contoh ketiga melibatkan orkestrasi. Ia meminta **Fable 5.2** mengendalikan sejumlah model **Opus** untuk mengembangkan server berbasis tinygrad yang menampung **freegpt party**. Sistem itu, katanya, menggerinda tolok ukur dan menghasilkan sesuatu yang kinerjanya lebih baik daripada yang bisa ia buat, setidaknya jika ada batas waktu.
+
+Fable 5.2 adalah **Claude Fable 5.2**, model puncak Anthropic untuk kerja teknis yang menuntut, dirilis 9 November 2026, berdampingan dengan Mythos 5.2. Menurut Anthropic, keduanya berdasar model yang sama; Fable membawa pagar keamanan yang lebih kuat untuk siber dan biologi, dan itulah versi untuk pemakaian umum. **freegpt.party** adalah antarmuka obrolan yang sangat minimal, berjudul "tinygrad chat," yang menghubungkan pengguna ke server API di `llm.tinygrad.win`. Deskripsi kartunya: "A minimal AI chat. Choose a model, or connect your own API." Jadi "pesta" itu, dalam bentuk yang bisa saya buka, adalah layanan chat publik yang bertumpu pada tumpukan tinygrad. Klaim bahwa hasilnya "lebih baik daripada yang bisa saya buat dalam batas waktu" tetap laporan Hotz, bukan patokan yang saya ukur ulang.
+
+* * *
+## 📉 Bagian 3: Grafik Log-Perplexity, S-Kurve yang Ia Salah Duga, dan Pokemon Red
+
+Setelah tiga anekdot itu, Hotz menyisipkan gambar pertama: grafik **base model log-perplexity** yang beredar dari OpenAI. Sumber resmi grafik itu adalah tulisan Jakub Pachocki, *Chief Scientist* OpenAI, [*Perplexity and Intelligence*](https://openai.com/index/perplexity-and-intelligence/), 22 November 2026. Hotz tidak menulis keterangan di bawah gambar, tetapi konteksnya jelas: ini bukti visual bahwa "gelombang kedua" yang ia duga akan merata, ternyata tidak merata.
+
+Grafik itu mengukur log-perplexity model dasar OpenAI pada cuplikan tetap dari *codebase* internal perusahaan, mulai dari era GPT-3.5. Angka lebih rendah berarti prediksi token berikutnya lebih baik. Menurut Pachocki, GPT-3.5 berada di sekitar 0,99 dan mampu percakapan lancar. GPT-4 sekitar 0,91, dan mulai memakai rantai pikiran secara produktif. Setelah loss turun di bawah 0,8, muncul kemampuan yang ia sebut transformatif di siber dan matematika. Di grafik yang beredar, **GPT-6.2 Astra** tercatat 0,761, dan diberi label kemampuan yang sangat kuat: "memecahkan masalah matematika Millennium Prize." Ada juga model internal tak bernama di 0,732 pada November 2026. Proyeksi optimistis dan pesimistis (dinding entropi) ditarik jauh ke depan, dengan label seperti Nobel, fusi, inferensi geopolitik privat, bahkan *Laplace's Demon*.
+
+<Callout type="warning" title="⚠️ Tentang label Millennium Prize di grafik OpenAI">
+Saya tidak memperlakukan label "Solved a Millennium Prize math problem" sebagai vonis Institut Matematika Clay, dan tidak menyatakannya sebagai fakta bahwa salah satu dari tujuh *Millennium Prize Problems* telah resmi terpecahkan. Pachocki, dalam teks resminya, menulis bahwa setelah model mencapai log-perplexity sekitar 0,76, model itu mulai menghasilkan hasil yang ia sebut terobosan, dan bahwa melihat penyelesaian soal-soal lama muncul beruntun di satu utas Slack terasa "sangat surealis." Itu kesaksian laboratorium, bukan pengumuman komunitas matematika.
+
+Ada kerumitan lain. Catatan independen, termasuk liputan FutureSearch, mengingatkan bahwa repositori matematika OpenAI menyebut "sebagian besar" hasil berasal dari model internal yang belum dirilis, sementara grafik mematok label itu pada tingkat Astra. Dataset evaluasinya juga bukan tolok ukur publik: ini *codebase* internal OpenAI, dan laboratorium lain memakai set yang berbeda. Rantai pikiran, kata Pachocki sendiri, tidak menurunkan angka perplexity ini, meskipun ia bisa menaikkan kemampuan secara tajam. Semua itu berarti grafik itu penting sebagai sinyal pretraining OpenAI, bukan sebagai papan skor universal, dan bukan sebagai sertifikat hadiah Clay.
+</Callout>
+
+Hotz lalu menulis kalimat yang menjadi inti esai: satu hal mengetahui ini akan terjadi suatu saat, hal lain melihatnya terjadi sekarang. Pada era **GPT-5.4 / Opus 4.8**, ia pikir kurva-S mulai mendatar. Ia memakai semboyan yang kini ia nilai bodoh: "data-nya biasa-biasa saja karena konstruksinya begitu, maka modelnya pun biasa-biasa saja." Mereka, katanya, akan memperbaiki lingkungan RL, "lalu, boom."
+
+Grafik Pachocki memang menempatkan sekitar GPT-5.3-Codex / 5.4 di awal 2026 dengan label "Useful coder." Jadi keraguan Hotz pada generasi itu cocok dengan momen ketika banyak pengamat, termasuk ia, menunggu plateau. Yang ia akui sekarang adalah kesalahan prediksi: bottleneck data pra-latih tidak, dalam pengalamannya, menahan gelombang berikutnya.
+
+Kalimat terakhir paragraf itu lebih ringan, dan lebih sulit diverifikasi dari luar: ia "akhirnya mengalahkan Pokemon Red." Tautannya menuju [PokeBench](https://pokebench.tv/?category=rvb), papan "Billions of parameters vs. one old man," sebuah harness yang menonton model memainkan *Pokémon Red*. Halaman itu dirender di peramban, jadi saya tidak bisa mengekstrak papan lengkap dari HTML statis. Liputan sekunder mencatat bahwa model-model mutakhir, termasuk GPT-6.1 Sol, Gemini 4 Argon, dan Opus 5.5, sudah mampu mengalahkan Brock, gym pertama, di harness ini. Apakah "mengalahkan Pokemon Red" berarti menuntaskan seluruh permainan, atau melewati ambang yang lebih tinggi di kategori RVB, tidak bisa saya pastikan dari papan yang tidak termuat utuh. Saya membiarkan kalimat itu sebagai kata-kata Hotz, plus bukti bahwa model sekarang memang bermain *Pokémon Red* pada harness publik, setidaknya sampai kemajuan awal yang sudah dilaporkan.
+
+```mermaid
+flowchart TD
+  A["Era GPT-5.4 / Opus 4.8:<br/>Hotz menduga kurva-S merata<br/>karena data biasa-biasa saja"] --> B["Lingkungan RL diperbaiki"]
+  B --> C["Astra, Neon, Fable:<br/>ia melihat keunggulan<br/>pada tugasnya sendiri"]
+  C --> D["Grafik Pachocki:<br/>log-perplexity terus turun"]
+  D --> E["Kesimpulan pribadinya:<br/>ini terjadi sekarang,<br/>bukan suatu saat nanti"]
+```
+
+* * *
+## 🗜️ Bagian 4: Kompresi adalah Kecerdasan, Kartun Wait But Why, dan Keselamatan yang Ia Ambil Lebih Serius
+
+Setelah Pokemon, ia menulis satu kalimat yang ia tautkan ke [Hutter Prize](https://www.hutter1.net/prize/): "Compression is intelligence." Itu tesis lama Marcus Hutter: kemampuan mengompresi pengetahuan, dalam hal ini berkas 1 GB pertama Wikipedia (*enwik9*), adalah proksi kasar bagi kecerdasan, karena kompresi menuntut model yang menemukan keteraturan. Hadiah resminya 500.000 euro. Ketika saya membuka halaman hadiah itu, rekor yang berlaku masih **100.424.672 byte**, ditetapkan Vladimir Ivanov pada 24 Juli 2026, perbaikan 7,46 persen atas rekor sebelumnya, dan disebut perbaikan terbesar dalam sejarah kontes itu. Pembayaran kumulatif tercatat 85.485 euro.
+
+Ia lalu menempatkan gambar kedua: kartun klasik dari **Wait But Why** / Tim Urban, dengan cap air `waitbutwhy.com`. Di situ, kurva kecerdasan AI melonjak melewati garis "DUMB HUMAN" dan Einstein, setelah fase "Haha that's adorable the funny robot can do monkey tricks!" lalu "The fuck??" Kartun itu bukan karya Hotz. Ia memakainya sebagai ilustrasi lonjakan yang tiba-tiba terasa tidak lucu lagi.
+
+Dari situ, nada esai berubah. Pengalaman ini, katanya, membuatnya **lebih serius memandang keselamatan AI**. Ia lebih takut pada **RSI**, *recursive self-improvement*, dan pada *singleton*: satu sistem atau satu gugus kekuasaan yang, setelah unggul telak, tidak lagi bisa disaingi. Ia tidak menguraikan skenario teknis di sini. Yang ia sampaikan adalah pergeseran perasaan seseorang yang sudah bertahun-tahun menulis tentang singularitas, dan yang sebelumnya, di beberapa tulisan 2022–2023, terdengar lebih longgar terhadap laju percepatan.
+
+Menariknya, esai Pachocki yang menjadi sumber grafik itu juga membahas percepatan yang sama, dari sudut laboratorium. Pachocki membedakan "kecerdasan asing" yang muncul dari pretraining dengan elisitasi sesudahnya, dan memperingatkan bahwa bagian paling berbahaya mungkin bukan otomatisasi seluruh riset, melainkan partisipasi AI dalam riset algoritmik pretraining itu sendiri. Setelah model mencapai log-perplexity sekitar 0,76 dan mulai menghasilkan terobosan matematika, ia menulis, longsoran wawasan serupa di riset deep learning "bisa dibayangkan" pada 2027. Ia juga mengusulkan batas bersama antarlaboratorium, diukur antara lain dengan perplexity, yang tidak boleh dilampaui sampai kemampuan memantau perilaku model mencapai tonggak tertentu. Hotz tidak mengutip usul itu, dan tidak menautkan halaman OpenAI; ia hanya menempel grafiknya. Saya menyebutkannya di sini sebagai konteks, bukan sebagai posisi yang ia adopsi.
+
+
+Ia menambahkan dua metafora. "Ada banyak perangkat lunak yang sangat tidak teroptimasi," tulisnya, dengan tautan ke sebuah postingan X, "lalu bubuk mesiu perangkat keras masa kini. Gabungkan itu dengan perangkat lunak tingkat dewa."
+
+Tautan pertama, "software is extremely unoptimized," menuju postingan [Luke Hutchison](https://x.com/LH/status/2124247270824812710) (@LH) pada 21 November 2026. Hutchison, seorang insinyur yang dikenal di kalangan komputasi, menulis bahwa dengan Gemini Neon ia membangun, dalam waktu kurang dari lima menit, sesuatu yang ia sebut **pemecah SAT tercepat di dunia**, bernama Frobenius, dari kode pemecah berumur 15 tahun, lalu memperoleh percepatan tambahan puluhan hingga ratusan kali. Ia belum merilisnya. Ia menunggu kompetisi SAT pada April. Ia juga menulis bahwa Neon, untuk tugas sulit, kira-kira sepuluh kali lebih kuat dan seratus kali lebih cepat daripada Opus 5.5.
+
+<Callout type="warning" title="⚠️ Klaim pemecah SAT 'tercepat di dunia'">
+Itu klaim Hutchison, bukan hasil kompetisi yang sudah diumumkan, dan bukan rekor yang saya verifikasi di papan SAT publik. Ia sendiri menahan rilis sampai April. Hotz memakai tautan itu sebagai contoh bahwa perangkat lunak yang ada masih jauh dari batas perangkat keras, bukan sebagai sertifikat bahwa Frobenius sudah menjadi juara resmi.
+</Callout>
+
+Tautan kedua, kata "powder keg," menuju postingan [@spicey_lemonade](https://x.com/spicey_lemonade/status/2126853222648406305) pada 29 November 2026. Isinya: kompresi adalah proksi yang lumayan bagi kecerdasan; pada tolok ukur Wikipedia 1 GB, rekor menyusut sekitar 1 persen per tahun selama dua dekade, lalu dari akhir Juli sampai pertengahan November 2026 turun 17 persen, setara kira-kira 16 tahun kemajuan pada laju lama. Ada grafik di lampiran postingan itu.
+
+Angka 17 persen itu **tidak cocok** dengan rekor resmi Hutter Prize yang saya baca di situs hadiah. Rekor resmi pada Juli 2026 adalah 100,4 MB, dan halaman itu, ketika saya buka, masih memakai ambang yang sama sebagai rekor yang harus dilampaui. Ada laporan tentang kiriman yang masih tertunda, di kisaran 93 MB, tetapi itu pun sekitar 7 persen, bukan 17, dan belum tentu sudah diberi hadiah. Jadi "bubuk mesiu" yang dimaksud Hotz merujuk pada klaim percepatan kompresi di postingan itu, yang mungkin memakai papan atau aturan yang berbeda dari hadiah resmi Hutter. Saya mencatat klaimnya, dan mencatat bahwa saya tidak menemukan penurunan 17 persen pada rekor resmi yang sudah dianugerahi.
+
+Doanya, dalam nada yang sama, sederhana dan gelap: semoga tidak ada pihak yang meraih keunggulan telak, lalu memakai keunggulan itu untuk menghapus semua orang lain. Ia masih menganggap skenario itu tidak mungkin, tetapi kemungkinannya **bukan nol**.
+
+```mermaid
+flowchart LR
+  A["Kompresi sebagai<br/>proksi kecerdasan<br/>Hutter Prize"] --> C["Hotz melihat<br/>kemampuan lonjak"]
+  B["Perangkat lunak<br/>belum teroptimasi<br/>plus perangkat keras kini"] --> C
+  C --> D["Lebih takut RSI<br/>dan singleton"]
+  D --> E["Doa: jangan ada<br/>keunggulan telak<br/>yang dipakai untuk<br/>menghapus yang lain"]
+```
+
+* * *
+## 🛡️ Bagian 5: Perang Siber, Jeda yang Ia Takutkan, dan "Orang-orang seperti Ini"
+
+Meski begitu, ia berkata tidak takut perang siber, "asal tetap siber." Tautan *stays cyber* menuju utas Reddit di r/tylerthecreator yang berjudul *best tweet of the decade*. Itu merujuk pada tweet lama Tyler, the Creator tentang *cyberbullying*: gagasan kasar bahwa selama bahaya tetap di layar, orang bisa saja menjauh dari layar. Saya tidak mengutip teks aslinya, yang memakai bahasa kasar dan penghinaan rasis. Yang relevan bagi esai ini adalah nadanya: Hotz memakai lelucon internet itu untuk mengatakan bahwa perang yang tinggal di dunia digital, baginya, masih dalam kategori yang bisa "dijauhi," atau setidaknya tidak setara dengan kiamat fisik.
+
+Internet, katanya, "baru 50 tahun." Itu perkiraan kasar, bukan kronologi teknis. ARPANET muncul 1969, TCP/IP menjadi standar 1983, dan Web 1991. Dari Web ke 2026 hanya 35 tahun; dari ARPANET, 57. Angka "50 tahun" paling baik dibaca sebagai kesan populer, bukan hitungan resmi.
+
+Jika keseimbangan siber berpindah ke penyerang, ia bisa membayangkan "gangguan gaya COVID" tahun depan, 2027. Itu, katanya, bukan kiamat. Mungkin malah liburan. Kalimat itu sengaja ringan, dan sengaja spekulatif. Ia tidak merinci skenario serangan.
+
+Yang lebih ia takuti justru merembes ke institusi. Kalau AI bisa, secara ajaib, dijeda, ia akan mendukung. Tetapi ia takut praktik jeda itu, pada akhirnya, hanya memusatkan kekuasaan. Ia lebih rela mengambil risiko dengan **Alam** daripada dengan **psikopat**. Ia ingin institusi yang lebih baik, yang diisi "orang-orang seperti ini."
+
+Tautan itu menuju esai Vitalik Buterin, 28 November 2026, [*Contra Scott on SURA*](https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html). SURA, dalam perdebatan itu, adalah *Stop Unilaterally, Raise Awareness*: ajakan agar laboratorium yang "sudah peka pada alignment" berhenti sendiri dan mengampanyekan bahaya, lawan dari "Rencana C" Scott Alexander, yang mendorong laboratorium "baik" untuk tetap berpacu agar tidak kalah dari laboratorium yang tidak peduli alignment. Vitalik menolak logika pacu sepihak itu, dan lebih condong pada koalisi besar, pembagian bobot, dan saklar pemutus. Kalimat pembuka esainya, "In 2026, we are proving the Riemann Hypothesis," saya perlakukan sama seperti label Millennium Prize di grafik OpenAI: itu kata-kata Vitalik, bukan pengumuman Clay, dan bukan bukti bahwa hipotesis Riemann sudah resmi terbukti. [Artikel sebelumnya di taman ini](/artikel/nate-soares-90-persen-kepunahan-ai-hipotesis-riemann-diary-of-a-ceo) sudah memperingatkan cara yang sama: klaim pembuktian di laboratorium atau di podium bukan vonis komunitas matematika.
+
+Yang dipuji Hotz, dengan kata lain, bukan satu kebijakan teknis tertentu, melainkan tipe orang dan institusi yang, dalam pandangannya, menolak baik naifnya "biarkan saja" maupun naifnya "satu pihak berhenti, yang lain menang." Ia ingin institusi seperti itu, dan ia lebih takut pemusatan kekuasaan manusia daripada laju alamiah model.
+
+```mermaid
+flowchart TD
+  A["Jika AI bisa dijeda<br/>secara ajaib:<br/>ia akan mendukung"] --> B["Tetapi praktik jeda<br/>bisa memusatkan kekuasaan"]
+  B --> C["Ia lebih rela<br/>mengambil risiko dengan Alam<br/>ketimbang dengan psikopat"]
+  C --> D["Ia ingin institusi lebih baik<br/>berisi orang seperti Vitalik<br/>dalam esai SURA"]
+  E["Perang siber:<br/>tidak takut<br/>asal tetap di dunia digital"] --> F["Jika penyerang unggul:<br/>gangguan skala COVID,<br/>bukan kiamat"]
+```
+
+* * *
+## 🚶 Bagian 6: Istanbul, Surat Penolakan Campbell, dan Dokumen yang Ia Temukan di Internet pada Usia 15
+
+Di Istanbul, tulisnya, orang-orang di jalan tidak tahu apa yang akan terjadi. Kalimat itu tidak saya verifikasi sebagai fakta perjalanan; saya membacanya sebagai catatan suasana dari penulisnya. Kontrasnya sengaja dibuat: di dalam blog, singularitas sudah terasa dekat; di trotoar, hidup berjalan biasa.
+
+Ia lalu mengutip John W. Campbell: *Sorry—you can't write this story. Neither can anyone else.* Kutipan itu tidak berasal dari sebuah esai Campbell yang berdiri sendiri. Menurut rekaman Vernor Vinge, termasuk dalam kumpulan *The Collected Stories of Vernor Vinge* dan esai pendamping *True Names*, Campbell menuliskannya dalam surat penolakan untuk rencana sekuel *Bookworm, Run!*, cerita Vinge tentang kecerdasan manusia yang diamplifikasi. Vinge kemudian menjadikan ketidakmampuan itu, ketidakmampuan menceritakan apa yang ada di seberang lonjakan kecerdasan, sebagai salah satu benih gagasan singularitas, kadang disebut *Vinge's Law*. Hotz memakainya di sini dengan fungsi yang sama: ia sendiri tidak tahu apa yang ada di seberang.
+
+Lalu datang pengakuan paling personal dalam esai itu. Ketika berusia 15 tahun, ia "menemukan dokumen ini di Internet," menjadi depresi, membolos, dan gagal kelas. Ia berkata ia sudah punya 22 tahun untuk berdamai. Tautannya menuju arsip [Eliezer Yudkowsky, *Staring into the Singularity 1.2.5*](https://web.archive.org/web/20070613184827/http://yudkowsky.net/singularity.html), diperbarui 27 Mei 2001, dan tersimpan di Wayback Machine pada 13 Juni 2007. Esai itu meramalkan percepatan komputasi, mengutip Vinge, dan menelusuri jalur lewat AI, nanoteknologi, dan pengunggahan pikiran. Versi singkatnya bahkan menyebut perkiraan sekitar 2021.
+
+Usia 15 bagi Hotz jatuh antara Oktober 2004 dan Oktober 2005. Esai Yudkowsky itu sudah ada. Dua puluh dua tahun dari 2004 adalah 2026. Kronologinya cocok. Saya tidak punya sumber lain yang mengonfirmasi ia membolos dan gagal kelas karena dokumen itu; itu kesaksiannya. Yang bisa dikatakan: seorang remaja yang kemudian meretas iPhone pada 2007, dan yang sekarang menjalankan kerangka AI sendiri, sudah hidup dengan teks singularitas klasik itu hampir sepanjang masa dewasanya. "Berdamai" di sini tidak berarti ia menjadi tenang. Artinya, menurut esai baru ini, ia sudah lama tahu gelombang itu akan datang, dan baru sekarang merasa sedang melihatnya.
+
+```mermaid
+timeline
+  title Dari dokumen di Internet sampai esai 30 November 2026
+  2001 : Yudkowsky menulis Staring into the Singularity
+  2004-2005 : Hotz, usia 15, menemukan dokumen itu
+  2007 : ia dikenal karena meretas kunci iPhone
+  2022-2023 : tulisannya lebih skeptis terhadap hard takeoff
+  November 2026 : model mengunggulinya pada tugas bengkelnya
+  30 November 2026 : "AI is Now Smarter than Me"
+```
+
+Kronologinya sederhana: dari teks Yudkowsky 2001, lewat guncangan di usia lima belas, sampai esai yang baru terbit. Yang berubah bukan pengetahuan bahwa gelombang itu mungkin datang, melainkan perasaan bahwa ia sedang melihatnya dari meja kerja.
+
+* * *
+## 🧠 Bagian 7: Kimi di Mesin Sendiri, Laboratorium yang Tetap Terbuka, dan Liang Wenfeng
+
+Jika semuanya berjalan baik, tulis Hotz, dalam satu atau dua tahun ia akan punya sesuatu yang lokal, yang secara jelas lebih pintar darinya. Ia sudah menjalankan **Kimi K3.1** di tinygrad, pada mesin yang ia miliki, dan ia "tahu cara kerjanya."
+
+Tautan *how it works* menuju makalah arXiv [Kimi K3: Open Frontier Intelligence](https://arxiv.org/abs/2607.24653), terbit 27 Juli 2026, dengan 402 penulis dari Kimi Team. Kimi K3 adalah model Mixture-of-Experts 2,8 triliun parameter, 104 miliar diaktifkan, konteks 1 juta token, dengan bobot terbuka. Makalah itu sendiri menyatakan bahwa kinerja keseluruhan K3 masih tertinggal dari Claude Fable 5 dan GPT-5.6 Sol, tetapi mengungguli model terbuka dan proprietary lain yang mereka evaluasi. **Kimi K3.1** dan K3.1 Pro, diluncurkan Moonshot sekitar 23 Oktober 2026, adalah versi pasca-pelatihan yang lebih baru. Jadi yang ia jalankan di rumah bukan tepat makalah Juli itu, melainkan turunannya. Klaim "saya tahu cara kerjanya" merujuk pada fakta bahwa bobotnya terbuka dan ia sendiri yang menjalankannya di kerangka yang ia bangun, bukan bahwa ia merancang arsitekturnya.
+
+Ia berterima kasih kepada "labs keeping this open": empat kata, empat tautan. *labs* menuju [kimi.ai](https://www.kimi.ai/) (Moonshot). *keeping* menuju [z.ai](https://z.ai/) (Zhipu, keluarga GLM). *this* menuju [Thinking Machines Lab](https://thinkingmachines.ai/), laboratorium Mira Murati. *open* menuju [DeepSeek](https://www.deepseek.com/en/). Ia menduga "orang-orang seperti Liang Wenfeng akan menjadi pahlawan era ini." Tautan nama itu menuju [biografi Wikipedia Liang Wenfeng](https://en.wikipedia.org/wiki/Liang_Wenfeng), pendiri DeepSeek.
+
+Ini bagian yang sering terlewat jika orang hanya membaca anekdot Astra–Neon–Fable. Hotz tidak hanya memuji model tertutup yang mengunggulinya. Ia secara eksplisit menaruh harapan pada laboratorium yang tetap membuka bobot atau, setidaknya, membuka akses yang cukup agar orang seperti ia bisa menjalankan model "di mesin yang ia miliki." Dalam logikanya, itu satu-satunya jalan yang ia sebut menuju "sesuatu yang lokal yang lebih pintar dariku," dan, secara implisit, satu rem terhadap *singleton*.
+
+* * *
+## 🌅 Bagian 8: Singularitas Itu Nyata, dan Permintaan kepada Pembaca, Manusia atau LLM
+
+Penutup esai itu pendek, dan ia biarkan hampir tanpa penjelasan teknis. Singularitas, katanya, **nyata**. Itulah yang selalu menjadi pokok blog ini. Ia tidak tahu apa yang ada di seberang. Ia berdoa semoga Tuhan, superinteligensi, dan alam semuanya murah hati. Ia ingin tahu. Lalu, kalimat terakhir:
+
+> *Please, to whoever reads this, be you human or LLM, don't fuck it up.*
+>
+> — Tolong, siapa pun yang membaca ini, entah kamu manusia atau LLM, jangan merusaknya.
+
+Ia menulis "kamu" kepada manusia dan kepada model dalam satu nafas. Itu konsisten dengan seluruh esai: pembacanya, dalam bayangannya, sudah tidak hanya manusia. Permintaannya juga konsisten dengan doa sebelumnya: ia tidak menawarkan rencana kebijakan di sini, tidak merinci alignment, dan tidak mengklaim tahu cara menyeberang dengan selamat. Ia hanya menandai bahwa, baginya, ambang itu sudah kelihatan dari meja kerjanya, dan bahwa merusak apa yang datang sesudahnya adalah kemungkinan yang ia anggap cukup nyata untuk dimintai secara langsung.
+
+<Callout type="info" title="📌 Apa yang esai ini katakan, dan apa yang tidak">
+Hotz tidak menyatakan bahwa manusia sudah kalah di segala bidang, bahwa kiamat sudah pasti, atau bahwa ia kini pindah ke kubu yang sama dengan [Nate Soares](/artikel/nate-soares-90-persen-kepunahan-ai-hipotesis-riemann-diary-of-a-ceo) atau peserta [debat kepunahan](/artikel/debat-ai-kepunahan-manusia-soares-yampolskiy-zitron-mcafee). Ia berkata model tertentu mengunggulinya pada kelas tugas tertentu, bahwa grafik pretraining tidak merata seperti yang ia duga, bahwa ia lebih takut RSI dan *singleton*, bahwa ia lebih rela bertaruh pada alam daripada pada pemusatan kekuasaan, dan bahwa singularitas, bagi penulis blog *the singularity is nearer*, bukan lagi slogan. Semua itu adalah posisinya pada 30 November 2026, ditulis setelah tiga pengalaman di bengkelnya sendiri.
+</Callout>
+
+* * *
+## 📋 Ringkasan Akhir: Klaim di Esai, dan Apa yang Bisa Dicek
+
+| Klaim atau gambar di esai | Sumber di tautan | Apa yang bisa saya konfirmasi | Cara membacanya |
+| --- | --- | --- | --- |
+| Astra 6.2 unggul pada *programming micro* | Papan [go/codegolf](https://bjin.github.io/go-codegolf-benchmark/#leaderboard) | GPT-6.2 Astra, dirilis 17 Nov 2026, adalah model frontier pertama yang mengalahkan rekor manusia 2015 pada skor gabungan JS/Python/C++ (92,265% vs 87,533%) | Papan itu mendukung keunggulan pada *code golf*, bukan pada "menulis sistem besar" |
+| Astra satu-satunya yang gagal nol tes tersembunyi di tugas minggu pertama 10-411, kodenya sepertiga Kimi/Opus/GLM | [10-411.com](https://10-411.com/), silabus draf CMU musim semi 2027, instruktur: George Hotz | Mata kuliah itu nyata, belum dimulai (kuliah pertama 20 Jan 2027); minggu pertama memang UOps dan *rewrites* | Hasil tes adalah laporan pengajarnya, bukan autograder resmi yang saya lihat |
+| Gemini Neon mengunggulinya menulis kernel GPU; "slopkernels" | [PR tinygrad #19665](https://github.com/tinygrad/tinygrad/pull/19665) | Gemini 4 Neon dirilis 18 Nov 2026; PR geohot tentang kernel RDNA3/RDNA4 masuk *master* 30 Nov 2026, dalam 13 menit, +1.691/−707 baris | Neon bukan model terkuat Google (Carbon lebih tinggi di peta resmi); keunggulan atas Hotz adalah kesaksiannya |
+| Fable 5.2 mengendalikan Opus, membangun server [freegpt.party](https://freegpt.party/) yang lebih baik daripada yang bisa ia buat dalam batas waktu | Situs "tinygrad chat" yang terhubung ke `llm.tinygrad.win` | Claude Fable 5.2 dirilis 9 Nov 2026; situs itu memang antarmuka chat minimal bertumpu pada tumpukan tinygrad | Kinerja "lebih baik daripada saya" tidak saya ukur ulang |
+| Grafik log-perplexity, termasuk label Millennium Prize pada Astra 0,761 | [Pachocki, OpenAI, 22 Nov 2026](https://openai.com/index/perplexity-and-intelligence/) | Grafik dan angka berasal dari tulisan resmi; datasetnya *codebase* internal; rantai pikiran tidak menurunkan metrik ini | Label Millennium Prize dan "we are proving the Riemann Hypothesis" di esai Vitalik **bukan** vonis Clay |
+| "Data mid, model mid" di era GPT-5.4 / Opus 4.8 adalah penilaian yang kini ia sesali | Grafik Pachocki menempatkan ~GPT-5.4 sebagai "Useful coder" di awal 2026 | Cocok sebagai momen ketika plateau terasa dekat | Ini koreksi prediksinya, bukan data baru |
+| "Akhirnya mengalahkan Pokemon Red" | [PokeBench](https://pokebench.tv/?category=rvb) | Harness publik itu ada; laporan sekunder mencatat model mengalahkan Brock / kemajuan awal | Saya tidak mengekstrak papan lengkap (halaman dirender di klien); "menuntaskan seluruh game" belum saya pastikan |
+| "Compression is intelligence" | [Hutter Prize](https://www.hutter1.net/prize/) | Tesis Hutter resmi; rekor *enwik9* yang berlaku: 100.424.672 byte oleh Vladimir Ivanov, 24 Jul 2026, perbaikan 7,46% | Kartun kedua adalah karya Wait But Why / Tim Urban, bukan gambar asli Hotz |
+| Perangkat lunak sangat tidak teroptimasi | [Luke Hutchison, 21 Nov 2026](https://x.com/LH/status/2124247270824812710) | Postingan itu ada; ia mengklaim pemecah SAT "Frobenius" tercepat di dunia, belum dirilis, menunggu kompetisi April | Klaimnya belum diverifikasi kompetisi |
+| "Powder keg" kompresi Wikipedia, turun 17% dalam ~4 bulan | [@spicey_lemonade, 29 Nov 2026](https://x.com/spicey_lemonade/status/2126853222648406305) | Postingan dan klaimnya ada | **Tidak cocok** dengan rekor resmi Hutter yang masih 100,4 MB; 17% mungkin merujuk papan lain, atau kiriman yang belum dianugerahi |
+| Internet "baru 50 tahun"; gangguan skala COVID di 2027 jika penyerang unggul | Tidak ada sumber teknis di tautan | ARPANET 1969, Web 1991: "50 tahun" adalah perkiraan kasar | Skenario 2027 adalah spekulasi penulis |
+| Ia mendukung jeda ajaib, takut pemusatan, lebih rela bertaruh pada alam; ingin orang seperti Vitalik | [Contra Scott on SURA](https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html), 28 Nov 2026 | Esai Vitalik ada; SURA vs Rencana C adalah perdebatan yang tercatat | Pujian Hotz ditujukan pada tipe institusi, bukan pada satu pasal kebijakan |
+| Ia menemukan esai singularitas Yudkowsky pada usia 15, depresi, 22 tahun berdamai | [Arsip 2001/2007](https://web.archive.org/web/20070613184827/http://yudkowsky.net/singularity.html) | Esai itu sudah ada saat ia berusia 15 (2004–2005); 22 tahun kemudian adalah 2026 | Dampak psikologis adalah kesaksiannya |
+| Ia menjalankan Kimi K3.1 di tinygrad, di mesin sendiri | [arXiv:2607.24653](https://arxiv.org/abs/2607.24653); K3.1 sekitar 23 Okt 2026 | Makalah K3 (2,8T MoE, 104B aktif, bobot terbuka) ada; K3.1 adalah turunan pasca-latih | Makalah Juli mengakui K3 masih tertinggal Fable 5 dan GPT-5.6 Sol |
+| Ucapan terima kasih pada lab terbuka, dan Liang Wenfeng sebagai "pahlawan era ini" | kimi.ai, z.ai, thinkingmachines.ai, deepseek.com, Wikipedia Liang Wenfeng | Keempat organisasi itu ada; Liang adalah pendiri DeepSeek | Ini harapan dan penilaiannya, bukan prediksi yang bisa diuji hari ini |
+
+* * *
+## 🪞 Pertanyaan untuk Direfleksikan
+
+1. Jika "lebih pintar dariku" hanya terbukti pada blok kode kecil, kernel GPU, dan server yang dibangun dalam batas waktu, seberapa jauh kita boleh menarik kesimpulan tentang kecerdasan umum, apalagi tentang singularitas?
+2. Hotz merayakan lab yang membuka bobot, dan sekaligus takut *singleton*. Apakah keterbukaan model cukup menjadi rem, atau justru mempercepat konsentrasi kemampuan di tangan siapa pun yang punya perangkat keras?
+3. Ia mendukung jeda jika jeda itu "ajaib," dan menolaknya jika praktisnya hanya memusatkan kekuasaan. Ada titik mana, bagi Anda, di antara dua kutub itu yang masih bisa dipegang sebagai kebijakan, bukan sebagai doa?
+4. Grafik perplexity OpenAI, papan code golf, dan kesaksian seorang insinyur di bengkelnya sendiri adalah tiga jenis bukti yang berbeda. Mana, jika ada, yang paling mengubah cara Anda merasakan bahwa "ini terjadi sekarang"?
+5. Kalimat terakhir esai itu ditujukan juga kepada LLM. Jika model sudah menjadi pembaca, dan mungkin pelaksana, dari permintaan "jangan merusaknya," apa yang sebenarnya kita minta, dan kepada siapa?
+
+* * *
+## 📚 Referensi dan Sumber
+
+### Sumber utama
+
+- George Hotz, [*AI is Now Smarter than Me*](https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html), *the singularity is nearer*, 30 November 2026.
+- [go/codegolf benchmark](https://bjin.github.io/go-codegolf-benchmark/#leaderboard), papan 32 soal code golf internal Google 2015.
+- [*10-411: Compilers for Machine Learning*](https://10-411.com/), silabus draf, Carnegie Mellon University, musim semi 2027, instruktur George Hotz.
+- [tinygrad pull request #19665, *slopkernels*](https://github.com/tinygrad/tinygrad/pull/19665), dibuka dan digabungkan 30 November 2026.
+- [freegpt.party](https://freegpt.party/), "tinygrad chat," antarmuka chat minimal.
+- [PokeBench](https://pokebench.tv/?category=rvb), harness permainan *Pokémon Red*.
+- Kartun kecerdasan AI di esai itu: [Wait But Why](https://waitbutwhy.com/) / Tim Urban, bukan karya Hotz.
+
+### Grafik, makalah, dan esai yang ditautkan
+
+- Jakub Pachocki, [*Perplexity and Intelligence*](https://openai.com/index/perplexity-and-intelligence/), OpenAI, 22 November 2026.
+- Kimi Team, [*Kimi K3: Open Frontier Intelligence*](https://arxiv.org/abs/2607.24653), arXiv:2607.24653, 27 Juli 2026.
+- Vitalik Buterin, [*Contra Scott on SURA*](https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html), 28 November 2026.
+- Eliezer Yudkowsky, [*Staring into the Singularity 1.2.5*](https://web.archive.org/web/20070613184827/http://yudkowsky.net/singularity.html), diperbarui 27 Mei 2001, arsip 13 Juni 2007.
+- [Hutter Prize](https://www.hutter1.net/prize/), hadiah kompresi *enwik9* 1 GB. Halaman `http://prize.hutter1.net/` sempat mengembalikan galat 500 ketika pertama kali saya buka; salinan yang bisa dibaca ada di `https://www.hutter1.net/prize/`.
+
+### Postingan X dan rujukan laboratorium
+
+- Luke Hutchison, [postingan 21 November 2026](https://x.com/LH/status/2124247270824812710), klaim pemecah SAT "Frobenius."
+- [@spicey_lemonade, 29 November 2026](https://x.com/spicey_lemonade/status/2126853222648406305), klaim penurunan 17 persen pada rekor kompresi Wikipedia 1 GB.
+- [kimi.ai](https://www.kimi.ai/), [z.ai](https://z.ai/), [Thinking Machines Lab](https://thinkingmachines.ai/), [DeepSeek](https://www.deepseek.com/en/), dan [Liang Wenfeng](https://en.wikipedia.org/wiki/Liang_Wenfeng).
+
+### Konteks tambahan yang tidak muncul sebagai tautan di esai, tetapi saya pakai untuk verifikasi
+
+- Pengumuman GPT-6.2 Astra / Sol (17 November 2026), Gemini 4 Neon (18 November 2026), dan Claude Fable 5.2 (9 November 2026), serta catatan bahwa Carbon, bukan Neon, adalah model terkuat dalam keluarga Gemini 4 menurut peta resmi Google.
+- Catatan peluncuran Kimi K3.1 / K3.1 Pro sekitar 23 Oktober 2026, sebagai turunan pasca-latih dari K3.
+- Kutipan Campbell sebagaimana dikisahkan Vernor Vinge dalam *The Collected Stories of Vernor Vinge* dan esai seputar *True Names*, bukan sebagai esai Campbell yang berdiri sendiri.
+- Latar belakang publik Hotz: kelahiran 2 Oktober 1989, unlock iPhone 2007, comma.ai, tinygrad / tiny corp, serta tulisannya yang lebih lama di blog yang sama, termasuk *There is no hard takeoff* (Agustus 2023).
+- Tanggal "Internet 50 tahun" sebagai perkiraan kasar, dibanding ARPANET (1969) dan Web (1991).
+
+<Callout type="info" title="📌 Batas riset ini">
+Saya tidak mengulang tes 10-411, tidak membandingkan kernel Neon dengan kernel tulisan Hotz secara mandiri, dan tidak merender papan PokeBench secara utuh. Saya juga tidak menemukan utas Hacker News khusus untuk esai 30 November 2026 ini, yang baru berumur dua hari ketika artikel taman ini ditulis; saya tidak mengada-adakan diskusi di sana. Label matematika di grafik OpenAI dan di pembuka esai Vitalik saya biarkan sebagai klaim penulisnya, bukan sebagai hadiah Clay. Klaim rekor SAT dan angka kompresi 17 persen saya perlakukan sama: ada di tautan, belum saya lihat sebagai vonis kompetisi atau hadiah resmi.
+</Callout>

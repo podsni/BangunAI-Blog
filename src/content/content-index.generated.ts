@@ -1237,6 +1237,29 @@ export const articleMeta = [
     "featured": true
   },
   {
+    "path": "./articles/ai-sekarang-lebih-pintar-dariku-george-hotz-geohot-singularitas.mdx",
+    "slug": "ai-sekarang-lebih-pintar-dariku-george-hotz-geohot-singularitas",
+    "title": "\"AI Sekarang Lebih Pintar dariku\": George Hotz Melihat Model Melampauinya, lalu Memandang Singularitas dengan Lebih Serius",
+    "summary": "Pada 30 November 2026, George Hotz menulis di blog the singularity is nearer bahwa untuk pertama kalinya ia melihat model AI mengunggulinya pada micro pemrograman, penulisan kernel GPU, dan pembangunan server. Artikel ini merangkum seluruh esainya, termasuk grafik log-perplexity OpenAI dan doa di penutup, lalu memisahkan pengalamannya di bengkel tinygrad dari klaim laboratorium, kompetensi yang ia tautkan, dan apa yang belum bisa dikonfirmasi secara independen.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "george-hotz",
+      "geohot",
+      "tinygrad",
+      "singularitas",
+      "ai-safety",
+      "gpt-6",
+      "gemini-neon",
+      "claude-fable",
+      "kimi",
+      "perplexity",
+      "rsi"
+    ],
+    "date": "2026-12-02T01:00:00",
+    "readingTime": 27
+  },
+  {
     "path": "./articles/akar-trauma-mengapa-kamu-merasa-hilang-dalam-hidup-dr-gabor-mate.mdx",
     "slug": "akar-trauma-mengapa-kamu-merasa-hilang-dalam-hidup-dr-gabor-mate",
     "title": "Akar Sejati Trauma — Mengapa Kamu Merasa Hilang dalam Hidup: Pelajaran Mendalam dari Dr. Gabor Maté",

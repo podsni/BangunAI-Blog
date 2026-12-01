@@ -1,0 +1,405 @@
+---
+title: "Kenapa yang Satu Seperti Film, yang Lain Seperti PPT: Tiga Cara Memotong Video dengan Gemini 4 Neon"
+slug: antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren
+summary: "Pada 30 November 2026, Leaf Yeah! (@leaf_sanren) merilis tutorial panjang tentang cara memotong video dengan Antigravity dan Gemini 4 Neon: mengoperasikan Editroom lewat MCP, menulis dinding gerak dengan HyperFrames, dan meniru gaya jurnal visual dari satu video acuan. Artikel ini merangkum seluruh esainya, menampilkan gambar dan cuplikan dari sumbernya, lalu memisahkan hasil percobaannya dari klaim laboratorium, angka GitHub, dan bagian yang ia sendiri kemudian sebut judul clickbait."
+type: article
+category: Refleksi
+tags: [gemini-4, neon, antigravity, editroom, hyperframes, video, vibe-motion, leaf-sanren, mcp, digital-human]
+date: "2026-12-02T02:45:00"
+readingTime: 31
+---
+
+> *"You show it what to look at, and it cuts what it sees."*
+>
+> — Kamu memberinya sesuatu untuk dilihat, lalu ia memotong sesuai yang ia lihat.
+>
+> — Parafrasa dari penutup Leaf Yeah!, *Antigravity + Gemini 4 自动化剪辑教程 0-1*.
+
+* * *
+## 🌍 Pengantar: Pertanyaan yang Dipinjam, lalu Dijawab dengan Neon
+
+Pada 30 November 2026 pukul 20.11 WIB, akun **Leaf Yeah!** ([@leaf_sanren](https://x.com/leaf_sanren/status/2127390179979850070)) menerbitkan esai panjang di X berjudul *超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1*. Kalimat pembuka di kartu artikelnya meminjam sebuah pertanyaan yang, dua hari sebelumnya, sudah dipakai orang lain untuk Claude: kenapa, dengan model yang sama, ada orang yang hasilnya seperti film animasi, dan ada yang hasilnya seperti PPT?
+
+Teks pendek di atas kartu itu lebih nyaring lagi: "Apa? Opus 5.5 paling hebat memotong video? Itu karena Gemini 4 belum dipakai dengan benar. Sekitar 5.000 karakter, tanpa disimpan, berbagi kitab rahasia, bulan depan berhenti berlangganan Claude." Ketika seseorang menuduhnya berlebihan, ia membalas dengan satu kata: **judul clickbait**. Ketika ditanya apakah ia benar-benar akan berhenti berlangganan Claude, jawabannya lebih hati-hati: itu baru "omongan dulu," karena akun Claude yang stabil dan saluran pembayaran, katanya, adalah aset.
+
+Saya merangkum seluruh isi esai itu, termasuk keempat templat perintah yang ia sisipkan, kedua bagan yang ia buat, dan video-video yang ia tautkan. Gambar-gambar di bawah ini adalah salinan lokal dari media di pos itu dan dari pos terkait yang ia rujuk, dengan kredit di bawahnya.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/01-cover.webp"
+  alt="Sampul esai: meja sunting bergaya ukiran di kiri, logo Antigravity dan Gemini di kanan, dengan tulisan Gemini 4 做视频"
+  caption="Sampul esai Leaf Yeah! di X: Antigravity ditambah Gemini 4, digambarkan sebagai meja sunting lama yang disandingkan dengan dua logo perangkat lunak."
+  credit="Leaf Yeah! (@leaf_sanren), 30 November 2026"
+/>
+
+Siapa penulisnya? @leaf_sanren adalah akun bercentang biru yang dibuat 12 November 2025. Namanya Leaf Yeah!, bio-nya menuliskan filsafat, pengembang independen, dan, menurut bio-nya, akun Douyin yang sudah melewati sepuluh ribu pengikut. Ia juga menyebut diri pengguna berat Claude, Antigravity, dan Grok Bot, serta penulis tiga proyek terbuka: **SeeCut** (suntingan digital human bergaya umpan singkat), easy-jianying, dan talk-to-fengge. Pada 2 Desember 2026, SeeCut di GitHub ([YeJe-cpu/SeeCut](https://github.com/YeJe-cpu/SeeCut)) tercatat 525 bintang. Ketika esai ini diukur, pos itu sudah melewati sekitar 870.000 tayangan, 5.220 suka, 11.193 simpanan, 767 pos ulang, dan 191 balasan. Angka itu akan berubah; yang penting adalah skalanya: ini bukan catatan pinggiran.
+
+<Callout type="info" title="📌 Cara membaca artikel ini">
+Tiga alur kerja, daftar jebakan, dan templat perintah adalah laporan Leaf dari "puluhan" video yang ia potong sendiri dalam dua minggu, dengan Antigravity sebagai agen dan Gemini 4 Neon sebagai model. Itu bukan uji buta yang saya ulang. Angka ukuran Editroom versus Premiere berasal dari pos peluncuran Robbie Tilton, bukan dari pemasang yang saya unduh. Klaim bahwa Neon "langsung membaca video," sementara Claude atau Codex hanya melihat potongan bingkai, saya perlakukan sebagai penjelasan penulisnya, dengan konteks bahwa keluarga Gemini memang sudah lama mendukung pemahaman video secara native. Judul "berhenti berlangganan Claude" saya biarkan sebagai kait, sesuai pengakuannya sendiri.
+</Callout>
+
+```mermaid
+flowchart LR
+  A["Editroom + MCP:<br/>agen menekan tombol<br/>di perangkat lunak sunting"] --> D["Yang membedakan, kata Leaf:<br/> Neon bisa melihat materi"]
+  B["Vibe Motion + HyperFrames:<br/>kode menjadi bingkai,<br/>bingkai menjadi MP4"] --> D
+  C["Digital human:<br/>satu video acuan<br/>dipecah menjadi aturan gaya"] --> D
+  D --> E["Yang paling berharga<br/>bukan mahir merangkai linimasa,<br/>melainkan punya selera acuan"]
+```
+
+* * *
+## 👁️ Bagian 1: Dua Tangan, dan Mata yang Ia Anggap Paling Berharga
+
+Leaf menulis bahwa ia memotong puluhan video dengan **Gemini 4 Neon** dalam dua minggu. Satu contoh yang ia unggulkan, dari menghasilkan gambar sampai memotong, menyensor wajah, menata musik, dan merekam layar, seluruhnya dikerjakan Antigravity yang "mengutak-atik perangkat lunak sunting." Lima kursor AI, katanya, menyeret materi di linimasa, sementara tangannya tidak menyentuh tetikus.
+
+Contoh itu merujuk ke posnya sehari sebelumnya, 29 November 2026, tentang daur ulang video gadis dan kucing besar yang wajahnya diganti menjadi Elon Musk. Di situ ia memakai **Google Colab** (lewat [CLI resmi](https://github.com/googlecolab/google-colab-cli)) untuk menjalankan MiniMax H3 di GPU A100 atau L4, lalu menyerahkan hasilnya ke Editroom. Lima kursor, katanya, menyusun perbandingan kiri-kanan, menempel stiker kode QR di wajah pada pita asli, mempercepat 1,5 kali, dan menambahkan musik. Biaya Colab yang ia sebut: 1,52 unit. Itu laporan terpisah, yang kemudian ia angkat sebagai bukti "satu atap" di esai 30 November.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/02-editroom-cursors.webp"
+  alt="Antarmuka Editroom memperlihatkan beberapa kursor berwarna, termasuk label Antigravity dan Claude, sedang menyusun klip video gadis dan kucing besar"
+  caption="Cuplikan dari video Leaf pada 29 November 2026: beberapa kursor agen, dengan label berbeda, bekerja bersamaan di linimasa Editroom."
+  credit="Leaf Yeah! (@leaf_sanren), 29 November 2026"
+/>
+
+Lalu ia merapikan definisi yang mudah kabur. **Gemini 4 Neon sendiri tidak menghasilkan video.** Model penghasil gambar bergerak seperti Veo atau Seedance, katanya, menelan satu kalimat dan mengeluarkan gambar. Neon adalah model bahasa: keluarannya teks dan kode. Ia memotong dengan dua "tangan":
+
+Pertama, **menulis kode untuk menggambar**. Gerak, subtitel, stiker, dan transisi ditulis sebagai halaman web, lalu sebuah program mengambil 60 tangkapan per detik dan merangkainya menjadi MP4. Kerangka yang ia pakai adalah [HyperFrames](https://github.com/heygen-com/hyperframes) milik HeyGen, yang memang dirancang untuk "memotret halaman web bingkai demi bingkai menjadi video." Pada 2 Desember 2026, repositori itu tercatat 94.025 bintang, jauh lebih besar daripada yang disebut di esainya, karena ia tidak menuliskan angka untuk kerangka utamanya.
+
+Kedua, **mengoperasikan perangkat lunak sunting**. Materi yang sudah ada, seperti rekaman lisan, B-roll, dan musik, dimasukkan lewat antarmuka yang dibuka perangkat lunak itu: diimpor, diletakkan di rel, dipotong, diberi transisi, lalu diekspor.
+
+Kedua tangan itu, katanya, dimiliki juga oleh Opus dan Codex. Yang membuat Neon unggul, menurutnya, adalah **matanya**. Claude dan Codex melihat video dengan cara memotongnya menjadi tangkapan layar, lalu membaca tangkapan itu satu per satu. Apa yang terjadi di antara dua tangkapan, apakah subtitel memantul atau menyusup, apakah kamera mendekat atau menjauh, semuanya "ditebak." Keluarga Gemini, katanya, **membaca video secara langsung**: gerak, irama, pergerakan kamera, dan maksud pasangan gambar-kalimat.
+
+Bagian tersulit dalam menyunting, tulisnya, tidak pernah ada di tangan, melainkan di kemampuan tahu di mana yang salah. Neon menaruh "tangan" dan "mata" dalam satu model. Ketiga cara potong di esainya, katanya, bergantung pada titik ini.
+
+Kenapa Neon, bukan saudara-saudaranya? Gemini 4, seperti yang juga muncul di [tulisan George Hotz](/artikel/ai-sekarang-lebih-pintar-dariku-george-hotz-geohot-singularitas), terdiri atas Neon, Carbon, Argon, dan Hydrogen. Leaf merujuk pengukuran **猫学长** dari Zhejiang University, [@zjucat7](https://x.com/zjucat7): untuk menulis naskah Carbon lebih baik, untuk gerak Neon lebih kuat. Menyunting, katanya, pada dasarnya kerja gerak, maka seluruh esai memakai Neon.
+
+<Callout type="info" title="📌 Apa yang bisa dicek dari luar">
+Pada 18 November 2026, Google mengumumkan Gemini 4 Neon di dalam [Antigravity](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/). Dokumentasi resmi menempatkan Neon sebagai titik tengah antara Carbon untuk kerja panjang yang dalam dan Hydrogen untuk eksekusi harian yang cepat. Neon, di Antigravity, tersedia pada paket Pro berbayar dan Ultra, bukan pada paket gratis atau Plus, dengan tingkat merenung sampai `xhigh`. Jadi pilihan Leaf untuk memotong di Neon selaras dengan peta resmi Google, tetapi perbandingan "Carbon untuk naskah, Neon untuk gerak" tetap merupakan laporan kedua, dari 猫学长, yang ia pakai. Saya tidak mengulang tes itu.
+</Callout>
+
+```mermaid
+flowchart TD
+  A["Gemini 4 Neon<br/>mengeluarkan teks dan kode,<br/>bukan video jadi"] --> B["Tangan 1:<br/>menulis halaman,<br/>HyperFrames memotret 60 fps"]
+  A --> C["Tangan 2:<br/>menekan tombol MCP<br/>di perangkat lunak sunting"]
+  D["Mata:<br/>membaca video secara langsung,<br/>bukan hanya deretan tangkapan"] --> E["Tahu di mana yang salah"]
+  B --> E
+  C --> E
+```
+
+* * *
+## 🎛️ Bagian 2: Editroom, "Ancaman Terbesar bagi CapCut," dan 40 Lebih Tombol MCP
+
+Cara pertama disebutnya **otomatisasi Editroom**, dan ia memberinya julukan yang sengaja keras: ancaman terbesar bagi **CapCut** (Jianying). [Editroom](https://github.com/robbietilton/Editroom) adalah perangkat lunak sunting sumber terbuka dan gratis karya Robbie Tilton. Antarmukanya, kata Leaf, mirip Jianying: pustaka materi, jendela pratinjau, linimasa banyak rel.
+
+Yang istimewa, menurutnya, adalah MCP bawaan. MCP ia jelaskan sebagai "remote control" untuk AI: mengimpor materi, meletakkannya di rel, memotong, mengatur posisi, menambah judul, menambah transisi, mengekspor. Setiap gerakan adalah sebuah tombol. Seluruhnya, katanya, **lebih dari 40 tombol**, dan AI menekan langsung.
+
+Ia meminta pembaca menonton dulu demonstrasi pembuatnya. Pos itu ada: pada 24 November 2026, [Robbie Tilton](https://x.com/robbietilton/status/2125248682710954080) menulis bahwa ia membuat editor yang bisa dipotong dengan tangan atau dengan agen AI, karena iMovie terasa tidak terpakai, DaVinci Resolve terlalu rumit, dan Premiere terlalu berat. Fitur yang ia sebut: pewarnaan dan LUT termasuk HDR dan Log, percepatan dan transisi, subtitel otomatis per kata, pencarian materi berdasarkan ucapan atau isi gambar, suntingan AI di perangkat atau lewat Claude dan ChatGPT, serta server MCP bawaan. Angka yang kemudian dipinjam Leaf juga berasal dari sini: **Editroom 23 MB**, Premiere 6,95 GB, Resolve 6,34 GB, iMovie 4,29 GB. Pada 2 Desember 2026, repositori Editroom tercatat 1.574 bintang. Situs resminya: [robbietilton.com/editroom](https://robbietilton.com/editroom).
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/03-editroom-demo.webp"
+  alt="Jendela Editroom menampilkan banyak klip di linimasa dan beberapa kursor berwarna yang mengatur transisi serta tingkat suara"
+  caption="Cuplikan dari video peluncuran Robbie Tilton: kursor-kursor berwarna di linimasa, yang menurut Leaf adalah visualisasi gerakan agen, bukan tetikus manusia yang disimulasikan."
+  credit="Robbie Tilton (@robbietilton), 24 November 2026"
+/>
+
+Leaf menekankan satu hal yang sering disalahpahami. Ini, katanya, **bukan** Computer Use yang menangkap layar lalu meniru klik tetikus. Agen menekan tombol antarmuka secara langsung, "cepat dan tepat." Kursor yang terlihat di rekaman layar adalah gambar yang Editroom buat agar manusia bisa menyaksikan gerakan itu.
+
+Yang paling memuaskan dari cara ini, tulisnya "secara tertutup," adalah satu kalimat: kamu mengatakan dengan bahasa sehari-hari ingin dipotong seperti apa, lalu ia merangkai alatnya sendiri. Yang diserahkan kepadamu adalah sebuah linimasa. Jika tidak puas, kamu menyeretnya sendiri, seolah kamu sudah memotong setengahnya.
+
+Ia menambahkan penilaian yang penting untuk harapan yang kebablasan: cara ini, menurutnya, **tidak menuntut model yang terlalu kuat**. Tidak perlu menulis kode. Intinya menekan tombol, jadi secara teori setiap agen yang bisa menyambung MCP bisa memotong, dan kekuatannya tidak perlu dibuka terlalu tinggi. Keunggulan Neon tetap pada kemampuannya memahami materi: tahu klip mana yang diletakkan di mana.
+
+Langkah praktisnya dua. Unduh dan buka Editroom, karena MCP hanya tersambung jika aplikasinya menyala. Lalu berikan Antigravity perintah pendaftaran server MCP. Terjemahan dari templat yang ia sisipkan:
+
+<Callout type="tip" title="📌 Perintah menyambungkan Editroom, menurut Leaf">
+Sambungkan ke server MCP Editroom lokal di komputer ini. Daftarkan server MCP stdio bernama editroom dengan perintah tepat ini: `"/Applications/Editroom.app/Contents/MacOS/Editroom" --mcp`. Setelah terdaftar, pastikan editroom sudah diaktifkan dan bisa ditemukan.
+</Callout>
+
+Jalur itu merujuk ke aplikasi macOS. Editroom, dari situs dan pos Tilton, memang editor untuk Mac. Setelah tersambung, katanya, kamu bisa mulai mendikte.
+
+Tiga kasus yang ia jalankan sendiri, dari yang dangkal ke yang dalam:
+
+- **Video perbandingan kiri-kanan.** Pita asli di kiri, hasil jadi di kanan, judul di atas, trek suara berulang pada pita asli dibisukan. Ini, katanya, paling sering dipakai untuk pos "sebelum dan sesudah."
+- **Digital human banyak rel.** Pita lisan utama, stiker bergerak, subtitel tembus pandang, musik, dan efek suara: puluhan lapisan yang ia minta dibagi ke rel V1–V4 dan A1–A3. Sepuluh kursor menyeret bersamaan, dan 19 detik kemudian, katanya, penyusunan itu selesai.
+- **Satu atap, dari menghasilkan sampai memotong.** Antigravity lebih dulu memanggil alat lain untuk menghasilkan video, lalu masuk ke Editroom untuk menyensor, menyusun perbandingan, menata musik, dan merekam layar, tanpa tangan di tetikus.
+
+Sepuluh kursor, jelasnya, adalah sepuluh sambungan Antigravity sekaligus, masing-masing bertanggung jawab atas beberapa rel. Editroom menggambar satu warna kursor per sambungan, sehingga tampak seperti sepuluh AI bekerja bersama. Keempat puluh lebih tombol itu, katanya, bisa dirangkai sesuai ucapan: potong kasar dan buang jeda napas, potong menurut ketukan, beri judul per ruas, samakan warna secara massal.
+
+Jebakan yang ia dan rekan-rekannya sudah injak:
+
+- Galat transisi *"Nothing ends where this clip starts"*: dua klip berbeda satu bingkai di ujungnya. Minta agen menyelaraskan durasi setiap ruas ke bingkai bulat, misalnya 2,5 atau 4 detik pada video 24 fps.
+- Gambar keluar layar dan menjadi hitam: parameter posisi adalah rasio, bukan piksel. Nol itu pusat; pusat belahan kiri −0,25, kanan 0,25.
+- Begitu dibuka, semua rel kosong: Editroom memulihkan proyek sebelumnya. Sebelum mulai, minta agen menutup Editroom, memindahkan folder pemulihan, lalu membuka lagi.
+- Materi di rel yang sama "tertelan": durasi nyata lebih panjang satu bingkai daripada yang dijadwalkan, lalu tabrakan. Minta agen mengukur durasi nyata dulu, dan menuliskan durasi saat meletakkan klip.
+- Beberapa kursor sekaligus meletakkan video bersuara, lalu trek suara bolong: jika suara harus bersih, ekstrak audio ke rel suara tersendiri.
+- Susunannya belum halus: pada percobaan pertamanya memotong digital human, pita utama menyisakan beberapa ruas kosong. Ia tidak menyukai hasil itu, tetapi karena yang diserahkan adalah linimasa, dua tarikan sudah cukup untuk menambal.
+
+<Callout type="tip" title="📌 Templat memotong di Editroom, menurut Leaf">
+Sambungkan MCP Editroom lokal. Lalu baca semua materi di folder sumber, dan potong menurut permintaan ini: jelaskan hasil jadi dengan bahasa sehari-hari, misalnya pita lisan sebagai rel utama, buang jeda dan pengulangan, keluarkan judul besar pada setiap kata kunci, letakkan musik di A2 dan kecilkan ketika orang berbicara. Buka lima klien MCP bersamaan untuk membagi rel. Sebelum memotong, ukur durasi nyata setiap klip, dan selaraskan kedua sisi transisi ke bingkai bulat. Setelah selesai, putar dari awal untuk saya tonton. Jangan ekspor; saya ingin menyesuaikan sendiri.
+</Callout>
+
+```mermaid
+flowchart TD
+  A["Ucapan sehari-hari:<br/>ingin dipotong seperti apa"] --> B["Agen menekan tombol MCP<br/>di Editroom"]
+  B --> C["Linimasa diserahkan<br/>kepada manusia"]
+  C --> D{"Puas?"}
+  D -->|Tidak| E["Seret sendiri,<br/>tanpa merender ulang"]
+  D -->|Ya| F["Ekspor"]
+  G["Jebakan umum:<br/>beda 1 bingkai,<br/>posisi rasio, proyek lama"] --> B
+```
+
+* * *
+## ✨ Bagian 3: Vibe Motion, 20 Gaya dalam 22 Detik, dan Empat Kolom yang Ditiru
+
+Cara kedua ia sebut **Vibe Motion**, istilah yang ia pinjam dari video 猫学长, analog dengan *vibe coding*: kamu hanya mengatakan efek yang diinginkan, kode diserahkan kepada AI. Ia menampilkan sebuah video 22 detik yang, katanya, hanya diberi satu arah, lalu diisi 20 gaya gerak, dengan tetikus yang bergiliran memperbesar empat sel.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/04-vibe-motion-wall.webp"
+  alt="Sebuah sel gerak menampilkan prisma bercahaya dengan tulisan GEMINI 4 NEON, dikelilingi kisi gaya lain di latar"
+  caption="Satu bingkai dari video 22 detik di esai itu: dinding gerak yang, menurut Leaf, memuat 20 gaya, termasuk prisma yang tampak tiga dimensi padahal digambar di kanvas dua dimensi."
+  credit="Leaf Yeah! (@leaf_sanren), 30 November 2026"
+/>
+
+Ia juga menampilkan contoh kedua: video [@aura_uniiiii](https://x.com/aura_uniiiii/status/2126107363191234774) yang memperlihatkan **satu adegan, empat teknik**, lalu ia berikan kepada Neon untuk ditiru bingkai demi bingkai. Pos Aura terbit 27 November 2026, dan kaitnya hampir identik, hanya subjeknya Claude, bukan Gemini 4: kenapa ada yang seperti film, ada yang seperti PPT? Empat kolom yang ia tunjukkan, dari kiri ke kanan, adalah Python (bebas, bisa bernuansa gambar tangan), Motion Canvas (bersih, halus, cocok tutorial; Remotion disebutnya sepupu berbasis React), Three.js (tiga dimensi interaktif di web), dan Blender (cahaya dan kamera setingkat film, tetapi merender paling lama). Pos itu, ketika saya lihat, sudah melewati ratusan ribu tayangan.
+
+Dua hari kemudian Leaf mengunggah [tiruannya](https://x.com/leaf_sanren/status/2126625397966352487): "tiruan murni, tanpa perintah, langsung diberi video acuan." Ia menulis bahwa Neon memahami video dari dasarnya dan menirunya satu banding satu. Ia juga menulis, lebih jujur, bahwa ketika ia meminta **daur ulang lain**, bukan tiruan setia, hasilnya "sangat buruk." Ia menduga model itu tidak benar-benar menjalankan Three.js atau Blender, melainkan menirukan kesan itu dengan kode lokal seperti Python, Motion, dan HyperFrames. Esai 30 November mengulang dugaan yang sama, dan menambahi alasan praktis: komputer pribadinya hanya 8 GB memori, membuka banyak kanvas 3D akan meledak, maka model itu sendiri mengganti cara menggambar.
+
+<Gallery>
+  <Figure
+    src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/05-aura-four-styles.webp"
+    alt="Empat kolom adegan padang rumput yang sama, berlabel Python, Motion Canvas, Three.js, dan Blender"
+    caption="Bingkai dari video Aura: satu adegan, empat teknik, yang kemudian menjadi acuan Leaf."
+    credit="Aura (@aura_uniiiii), 27 November 2026"
+  />
+  <Figure
+    src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/06-neon-four-styles-remake.webp"
+    alt="Tiruan empat kolom yang sama oleh Gemini 4 Neon, dengan label Python, Motion Canvas, Three.js, dan Blender"
+    caption="Bingkai dari video Leaf: Neon meniru keempat kolom itu. Bandingkan sendiri dengan acuan di kiri; ini cuplikan, bukan bukti bahwa setiap bingkai identik."
+    credit="Leaf Yeah! (@leaf_sanren), 28 November 2026"
+  />
+</Gallery>
+
+Prinsipnya ia pecah menjadi empat "cara menggambar," masing-masing menghasilkan tekstur berbeda:
+
+- **Kanvas 2D:** papan di halaman web, garis, lingkaran, warna, teks. Cocok piksel, ilustrasi datar, dan bagan data.
+- **Elemen halaman:** tombol, kartu, teks, ikon, plus animasi pegas. Cocok antarmuka produk dan film pendek promosi.
+- **3D:** model, cahaya, dan kamera disusun dengan kode, kamera bisa mendekat dan berputar di ruang.
+- **Efek kartu grafis (shader):** cahaya, partikel, pembiasan kaca, butir film.
+
+Yang menarik, tulisnya, prisma, bumi, dan pecahan kaca di dinding 20 sel yang tampak 3D **seluruhnya dihitung di kanvas 2D dengan rumus**. Pembaca tidak perlu hafal nama tekniknya; cukup tahu ada beberapa tekstur, lalu meminta yang diinginkan.
+
+Praktiknya ia lakukan di **Antigravity CLI**, bukan di aplikasi, karena tiga alasan: prosesnya kelihatan di terminal, tugas panjang bisa dibiarkan berjalan dengan satu perintah pemicu, dan setiap video adalah satu folder yang bisa diarsipkan dengan git, lalu dikembalikan dengan satu kalimat. Lima langkahnya: cari acuan visual (video atau repositori, karena acuan, kata 猫学长 juga, lebih berguna daripada deskripsi); minta versi pertama; tonton dan minta perbaikan (huruf terlalu kecil, kamera kaku, gambar tersendat adalah penyakit versi pertama yang paling umum); jika puas, arsipkan dengan git lalu `/clear` agar percakapan menggambar tidak terbawa ke langkah berikutnya; pasang *sound skill* dari vibe-motion hanya di folder proyek, lalu biarkan model mencari efek suara di pustaka terbuka dan menyusun musik.
+
+Repositori yang ia rekomendasikan sebagai "tulang" saya cocokkan angkanya pada 2 Desember 2026:
+
+- [vibe-motion/skills](https://github.com/vibe-motion/skills): kumpulan skill gerak dan suara. Ia menulis 2.059 bintang; yang tercatat kemudian 2.227.
+- [heygen-com/hyperframes-launches](https://github.com/heygen-com/hyperframes-launches): kode lengkap film peluncuran produk HeyGen. Ia menulis 704 bintang; yang tercatat 723.
+- [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) karya [@VincentWei93](https://x.com/VincentWei93): 124 kartu resep kamera, 150 pratinjau gerak. Ia menulis 23.000 bintang; yang tercatat 24.036. Asalnya berbasis Remotion, tetapi pendekatannya, katanya, bisa dipindah ke HyperFrames.
+- [Motion Face](https://motionface.cc/): situs meramban gaya gerak, lalu mengambil alamat repositorinya.
+
+Kasus yang paling ia tonjolkan adalah dinding 20 sel yang **memeriksa dirinya sendiri**. Setelah merender, model itu mengambil beberapa tangkapan, lalu menemukan tiga masalah: huruf terakhir pada kata KEYFRAMES menabrak mesin merah di kanan; setelah diperbesar, tetikus berhenti di sudut kartu dan menutupi gambar; dan satu sel, pada momen tangkapan, kebetulan kosong. Kemudian ia memperbaikinya sendiri.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/07-self-qc-keyframes.webp"
+  alt="Dua tangkapan sel ZERO KEYFRAMES: di kiri huruf S dan kursor menutupi sudut kartu, di kanan keduanya sudah digeser"
+  caption="Bukti yang ia sisipkan untuk pemeriksaan mandiri: huruf terakhir KEYFRAMES dan posisi kursor, sebelum dan sesudah diperbaiki."
+  credit="Leaf Yeah! (@leaf_sanren), 30 November 2026"
+/>
+
+Cacat semacam itu, tulisnya, kelihatan kecil jika dilihat sendiri, tetapi justru menjadi sumber kesan "ini buatan AI, langsung kelihatan palsu." Cukup tambahkan satu kalimat di perintah: setelah selesai, tangkap gambar dan periksa sendiri.
+
+Jebakan lain: render satu video pada satu waktu, dan sedikitkan kanvas 3D, terutama di komputer bermemori kecil, dengan permintaan eksplisit "gambar di kanvas 2D." Animasi berulang bisa tertangkap saat kosong. Huruf kecil, kamera kaku, dan gambar tersendat adalah tiga penyakit versi pertama. Dan, ini yang paling terasa sebagai selera: kebebasan estetika model ada batasnya. Dinding 20 sel, secara teknis, katanya tidak bermasalah, tetapi warnanya terlalu penuh dan unsurnya terlalu banyak. Jika menginginkan tekstur tertentu, beri ia repositori atau video acuan, "jauh lebih berguna daripada deskripsi."
+
+<Callout type="tip" title="📌 Templat Vibe Motion, menurut Leaf">
+Buat video gerak berdurasi tertentu dan berbingkai tertentu dengan HyperFrames, bertema tertentu. Acuan visual: alamat repositori atau jalur video, analisis dulu warna, komposisi, dan irama geraknya, lalu kerjakan dengan tekstur itu. Memori komputer kecil, utamakan kanvas 2D, jangan membuka banyak kanvas 3D. Setelah selesai, pada momen penting ambil tangkapan dan periksa sendiri: apakah teks tumpah atau bertabrakan, apakah ada bingkai kosong, apakah huruf terlalu kecil; perbaiki dulu, baru render versi akhir. Terakhir, pasang sound skill vibe-motion hanya di proyek ini, lalu beri efek suara dan musik.
+</Callout>
+
+* * *
+## 🎤 Bagian 4: Digital Human, Satu Video Acuan, dan Cap Merah yang Menutupi Mata
+
+Cara ketiga adalah **lisan digital human yang terasa "ala umpan singkat."** Dulu, tulis Leaf, untuk mengajarkan satu gaya kepada AI, ia harus merakit seluruh pipa. Itulah [SeeCut](https://github.com/YeJe-cpu/SeeCut), proyek terbukanya sendiri. Seminggu kerja diam-diam, meramu kelebihan beberapa pihak, baru satu gaya berhasil diajarkan: kalimat macam apa dipasangkan dengan kartu, kapan huruf besar masuk, warna yang dipakai, di mana subtitel diletakkan, semuanya ditulis sebagai aturan. Berguna, tetapi hanya bisa satu gaya. Ingin berganti, harus merakit lagi.
+
+Kini, katanya, cukup memberi satu video acuan. Yang ingin ia tiru adalah gaya "majalah dagang" **狗哥** ([@pyang1235005](https://x.com/pyang1235005)). Video 狗哥, menurut Leaf, dipotong dengan tangan, mutunya cukup tinggi sampai menerima pesanan komersial. Ia sendiri, pada 30 Juli 2026, sudah [mengunggah kekagumannya](https://x.com/leaf_sanren/status/2082684917390205321): mutu penyerahan itu, katanya, seharusnya dihargai mahal, dan 狗哥 memberitahunya bahwa semuanya dipotong secara "tradisional," bukan dengan jampi tersembunyi.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/08-gbro-original.webp"
+  alt="Tangkapan umpan singkat 狗哥笔记: kolase kertas setengah nada, seorang pria hitam-putih di depan mesin merah, dengan tulisan kemampuan mengunggah 100 video efek suara setiap hari"
+  caption="Salah satu bingkai dari video acuan 狗哥 yang diunggah Leaf pada Juli 2026: kolase kertas, mesin merah, dan selera majalah yang kemudian ia minta ditiru Neon."
+  credit="狗哥 (@pyang1235005), melalui unggahan @leaf_sanren, 30 Juli 2026"
+/>
+
+Video yang ingin ia potong berdurasi 18 detik: wajahnya dihasilkan **HeyGen**, suaranya memakai timbre **Liu Fei** dari Doubao. Pita aslinya, katanya, hanya seorang manusia berbicara ke kamera, tanpa hiasan. Di esai itu ia memasang satu baris atas dari video 狗哥, dan satu baris bawah dari hasil Neon. "18 detik, enam kali ganti gambar. Subtitel, stiker, B-roll, efek suara, dan musik, semuanya dikerjakannya."
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/09-gbro-vs-neon.webp"
+  alt="Dua baris bingkai vertikal: baris atas video acuan 狗哥, baris bawah hasil potongan Gemini 4 Neon dengan wajah Leaf, cap merah, dan layar perbandingan VS"
+  caption="Bagan yang ia sisipkan di esai: acuan di atas, hasil Neon di bawah. Leaf mengingatkan bahwa yang ditiru adalah gaya dan irama, bukan bingkai demi bingkai, karena naskah dan panjang kalimatnya berbeda."
+  credit="Leaf Yeah! (@leaf_sanren), 30 November 2026. Baris atas merujuk karya 狗哥 (@pyang1235005)"
+/>
+
+Neon, menurut pecahan yang ia tulis, menarik sendiri beberapa aturan setelah menonton video 狗哥:
+
+- Palet hanya tiga warna: kuning mustard, biru laut gelap, dan merah hangat.
+- Kalimat sindiran dipasangkan dengan kolase koran berlatar kuning, terasa patah-patah seperti stop-motion.
+- Kalimat perbandingan dipasangkan dengan latar biru laut, dua layar miring, dan sebuah VS di tengah.
+- Perpindahan bab: seluruh layar merah, angka "01" yang sangat besar.
+- Ketika orang muncul, gambar harus bersih; stiker hanya di dada, tidak boleh menutupi wajah.
+
+Cara menggambar kolase kuning itu, tulisnya, sudah dibuka 狗哥 sendiri sebagai skill [gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll). Neon, katanya, juga membaca kerangkanya. Pada 2 Desember 2026, repositori itu tercatat 2.076 bintang. "Dulu harus menulis seperangkat aturan skill. Sekarang ia menonton sekali, lalu memecahnya sendiri. Itulah mata yang dibicarakan di bagian 01."
+
+Setelah aturan pecah, cara merangkai linimasanya ia pinjam dari [@xilo2991](https://x.com/xilo2991), dalam sebuah tutorial menyunting yang, menurut Leaf, pernah mencapai jutaan tayangan: gambar dibagi menjadi yang "berbicara tentang orang" (A-roll, orang penuh layar) dan yang "berbicara tentang perkara" (B-roll, grafik, perbandingan, tangkapan). Keduanya bergantian. Penonton mendapat sesuatu yang baru setiap beberapa detik, dan AI, pada setiap kalimat, hanya perlu memilih "A atau B." Ia berterima kasih secara terbuka kepada xilo.
+
+Praktiknya empat langkah. Pertama, selaraskan linimasa: ubah pita lisan menjadi transkrip kata demi kata, akurat sampai milidetik, biasanya dengan **faster-whisper**. Cap merah "割韭菜" (memotong daun bawang, kiasan menipu pelanggan), katanya, dijatuhkan tepat pada 4,28 detik, saat suku kata "割" keluar. Kedua, buat **tabel tata visual**: setiap kalimat dipecah menjadi sebuah shot, lengkap dengan rentang detik, kata yang dikunci, A atau B, apa yang terjadi di gambar, dan efek suara apa. Tabel itu ditinjau dulu: apakah A dan B bergantian, apakah B-roll monoton. Mengubah di tabel, katanya, jauh lebih murah daripada mengubah di hasil jadi. Ketiga, bangun proyek menurut tabel. Pita asli harus diputar dengan pemutar video bawaan HyperFrames agar gerak bibir pas. Sosok hitam-putih di B-roll adalah dirinya: satu bingkai dari pita lisan, dipotong dengan alat potret bawaan macOS, lalu diberi lapisan titik koran. "Nol biaya, dan wajahnya sama dengan yang muncul di kamera." Keempat, periksa sendiri. Salah satu cacat versi pertama: cap merah terlalu rendah, tepat menutupi matanya di stiker. Versi kedua memindahkan cap itu ke tumpukan kertas janji.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/10-stamp-qc.webp"
+  alt="Dua panel kuning: di kiri cap merah 割韭菜 menutupi mata pada stiker wajah, di kanan cap itu sudah dipindah ke tumpukan kertas janji"
+  caption="Pemeriksaan mandiri yang ia tampilkan: cap merah versi pertama menutupi mata, versi kedua dipindahkan ke kertas janji."
+  credit="Leaf Yeah! (@leaf_sanren), 30 November 2026"
+/>
+
+Suara, katanya, juga disusun model itu sendiri: efek, musik, musik merendah saat orang berbicara, lalu tingkat keras diseragamkan, "tanpa sepeser pun."
+
+Jebakan yang ia catat: kunci potong harus di kata penting, bukan di awal kalimat, karena jika dikunci di awal, seluruh gerak akan sistematis datang lebih awal satu ketukan. Pita asli jangan dipecah menjadi gambar lalu diganti; wajib memakai pemutar video kerangka, atau gerak bibir tidak akan pas. Tangkapan tidak memperlihatkan tersendat dan tidak sinkronnya suara-gambar, jadi versi akhir harus ditonton utuh sebagai MP4, oleh model dan oleh manusia. Dan yang paling pelik secara etis maupun selera: hasilnya bisa **terlalu mirip**. Palet, kolase, dan huruf besar yang dijatuhkan hampir seluruhnya mengikuti 狗哥. Untuk latihan tidak apa-apa; untuk akun jangka panjang, setelah aturan pecah, ganti dengan warna dan lelucon sendiri.
+
+Sehari setelah esai terbit, pada 1 Desember 2026 pukul 19.19 WIB, Leaf [membalas utasnya sendiri](https://x.com/leaf_sanren/status/2127739376000254263): ia lupa memasukkan contoh jadi lisan digital human, lalu menambalnya. Pos tambahan itu ([2127723096878748133](https://x.com/leaf_sanren/status/2127723096878748133)) merinci empat langkah yang sama, dan menambahkan beberapa detail yang tidak muat di esai: 24 efek suara gratis, drum 122 ketukan per menit yang merendah untuk memberi jalan pada suara manusia, serta lelucon "subtitel jelek yang menutupi wajah lalu ditendang terbang," yang katanya diciptakan model itu sendiri. Ia juga mengulang kesimpulan yang lebih tajam: iterasi model memang membuat banyak skill dan pipa lama tidak lagi diperlukan, tetapi suntingan lisan yang terasa hidup, "kini adalah soal selera mencari acuan."
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/13-digital-human-sample.webp"
+  alt="Bingkai lisan digital human: seorang pria berkacamata dan kaos Jump flip berbicara ke kamera, dengan subtitel 我跟大家说"
+  caption="Satu bingkai dari contoh 18 detik yang ia tambahkan keesokan harinya, karena lupa menyertakannya di esai utama."
+  credit="Leaf Yeah! (@leaf_sanren), 1 Desember 2026"
+/>
+
+<Callout type="tip" title="📌 Templat lisan digital human, menurut Leaf">
+1. Ubah berkas lisan menjadi linimasa kata demi kata dengan faster-whisper, akurat sampai milidetik. Semua potongan, huruf muncul, dan efek suara harus jatuh pada saat kata kuncinya diucapkan. 2. Tonton video acuan, lalu pecah gaya suntingnya menjadi aturan yang bisa dijalankan: warna yang dipakai, kalimat jenis apa dipasangkan dengan gambar jenis apa, di mana subtitel dan stiker diletakkan, seberapa cepat iramanya. 3. Dengan linimasa dan aturan itu, tulis tabel tata visual: ganti antara orang penuh layar dan B-roll setiap 2 sampai 3,5 detik, jangan lebih dari dua shot sejenis beruntun; stiker pada shot orang tidak boleh menutupi wajah; setiap potongan dan setiap tekanan kata ditulis efek suaranya. Tunjukkan tabelnya dulu. 4. Kerjakan menurut tabel di HyperFrames, 1080×1920, 60 fps, vertikal. Pita asli diputar dengan pemutar bawaan agar gerak bibir pas. Ambil satu bingkai wajah, potong dengan alat potret macOS, jadikan stiker titik koran. 5. Jangan serahkan versi pertama: setiap shot diambil tangkapannya, periksa teks tumpah, unsur bertabrakan, wajah tertutup, dan tepi hitam; perbaiki dulu, baru render akhir; tonton utuh untuk memastikan suara dan gambar pas. Terakhir, beri efek suara dan musik, kecilkan musik ketika orang berbicara.
+</Callout>
+
+```mermaid
+flowchart TD
+  A["Pita lisan polos<br/>+ satu video acuan"] --> B["Neon menonton,<br/>lalu memecah aturan gaya"]
+  B --> C["Linimasa kata demi kata<br/>dan tabel tata visual"]
+  C --> D["Rakit di HyperFrames:<br/>A-roll dan B-roll bergantian"]
+  D --> E["Periksa tangkapan,<br/>lalu tonton MP4 utuh"]
+  E --> F["Hasil jadi:<br/>gaya yang dipinjam,<br/>naskah yang berbeda"]
+```
+
+* * *
+## 🗂️ Bagian 5: Cara Memilih, Enam Peringatan, dan Perintah yang Menyetujui Semua Hal
+
+Bagian 05 esainya adalah sebuah bagan. Isinya, yang bisa dibaca langsung di gambar, merapikan ketiga cara menurut "apa yang ada di tanganmu, dan apa yang ingin kamu serahkan."
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/11-three-methods.webp"
+  alt="Bagan empat kartu: Editroom menyerahkan linimasa, Vibe Motion menyerahkan MP4, digital human menyerahkan MP4, dan kombinasi ketiganya"
+  caption="Bagan pilihan Leaf: Editroom untuk merangkai materi yang ingin kamu poles sendiri, Vibe Motion untuk suku cadang gerak, lisan digital human untuk seluruh umpan, dan ketiganya bisa dirangkai berurutan."
+  credit="Leaf Yeah! (@leaf_sanren), November 2026"
+/>
+
+```mermaid
+flowchart LR
+  A["Punya materi mentah,<br/>ingin dipoles sendiri"] --> E["Editroom"]
+  B["Butuh suku cadang gerak<br/>atau film pendek teknik"] --> V["Vibe Motion"]
+  C["Butuh umpan lisan utuh<br/>dengan gaya acuan"] --> D["Digital human"]
+  E --> K["Bisa dirangkai:<br/>gerak, lisan,<br/>lalu poles di Editroom"]
+  V --> K
+  D --> K
+```
+
+Menurut bagan itu, Editroom cocok ketika kamu merangkai materi, membuat video perbandingan, atau menata banyak rel, dan ingin merasakan sentuhan tangan di akhir, karena yang diserahkan adalah proyek, bukan hanya berkas jadi. Vibe Motion cocok untuk pembuka, suku cadang B-roll, film pendek produk, dan pameran teknik, tetapi perubahan berarti kembali ke kode dan merender ulang. Lisan digital human cocok untuk umpan utuh dan unggahan harian, dan untuk mengganti gaya cukup mengganti video acuan. Kotak keempat, "kombinasi," menyarankan merakit suku cadang dengan cara kedua, memotong lisan dengan cara ketiga, lalu melempar semuanya ke Editroom. Pemakaian pribadinya: pameran teknik memakai cara 02, lisan harian memakai 03, dan jika ingin mengawasi proses atau memoles sendiri, memakai 01.
+
+Bagian 06 adalah enam peringatan, yang ia tulis sebagai hasil injakan dalam dua minggu itu, di Mac Intel dengan memori 8 GB.
+
+<Figure
+  src="/images/articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren/12-six-notes.webp"
+  alt="Bagan enam peringatan: pilih Neon, mulai dari intensitas High, render satu video pada satu waktu, bersihkan konteks saat ganti tugas, pasang skill hanya di folder proyek, dan arsipkan setiap langkah dengan git"
+  caption="Enam peringatan yang ia susun untuk dibaca sebelum mulai: dari pilihan model sampai kebiasaan git. Beberapa butir merujuk kebiasaan 猫学长."
+  credit="Leaf Yeah! (@leaf_sanren), November 2026"
+/>
+
+Isinya, ditambah dua catatan yang "tidak muat di gambar," kira-kira begini. Pilih Neon untuk gerak dan sunting; Carbon, menurut 猫学长, lebih baik untuk naskah; di keanggotaan Pro, keduanya bisa dipakai. Mulai dari intensitas **High** untuk versi pertama, lalu **XHigh** untuk versi akhir; intensitas terlalu rendah mudah melewatkan detail acuan. Jangan membuka mode *swarm* atau *boost*. Render satu video pada satu waktu: 18 detik vertikal merender kira-kira 2,5 menit, 22 detik horizontal kira-kira 4 menit, dan dua tugas bersamaan, katanya, langsung membeludakkan memori. Saat ganti tugas, `/clear`, karena percakapan sebelumnya justru membuatnya "lebih bodoh." Pasang skill hanya di folder proyek, jangan ke global, agar proyek lain tidak ikut memikulnya. Setiap langkah diarsipkan dengan git, supaya versi yang rusak bisa dikembalikan dengan satu kalimat. Perkiraan waktunya: satu umpan lisan sekitar 30 menit, dinding gerak sekitar 40 menit.
+
+Ia menambahkan: pakailah **versi baris perintah**. Di aplikasi Antigravity, Neon terasa lebih lambat, meskipun aplikasinya terus diperbarui dan ia belum mengukur ulang. Di baris perintah, setidaknya kamu melihat langkah demi langkah. Soal kuota, sebagai anggota Pro, dua minggu pemakaian longgar "tidak pernah habis," dan kuota itu sesekali direset. Jangan membuka mode banyak sesi.
+
+Lalu ia membagikan "trik yang sangat baik" dari 猫学长: sebuah alias agar setiap pemanggilan langsung memakai Neon dan **otomatis menyetujui semua operasi**, sehingga tugas panjang tidak perlu dijaga hanya untuk menekan tombol setuju. Perintah yang ia bungkus, untuk dijalankan sekali di zsh:
+
+```bash
+echo "alias neon='agy --model gemini-4-neon-high --dangerously-skip-permissions'" >> ~/.zshrc && source ~/.zshrc
+```
+
+Setelah itu, di folder mana pun, mengetik `neon` berarti Antigravity sudah terbuka dengan Neon dan berjalan otomatis. Jika ingin XHigh, ganti `high` menjadi `xhigh`. `agy` adalah perintah [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), yang pada 2 Desember 2026 tercatat 3.380 bintang.
+
+<Callout type="warning" title="⚠️ Tentang alias yang menyetujui semua operasi">
+Bendera `--dangerously-skip-permissions` berarti agen boleh mengubah berkas dan menjalankan perintah tanpa bertanya. Leaf sendiri mengingatkan: mode ini paling aman dipakai di folder khusus untuk membuat video, bukan di folder kerja yang tercampur. Saya mengutip perintahnya karena itu bagian dari esainya, bukan karena saya menganjurkannya di sembarang tempat.
+</Callout>
+
+* * *
+## 🗣️ Bagian 6: Yang Ia Tambah di Utas, dan Kalimat Terakhir tentang Selera
+
+Selain menambal contoh 18 detik, Leaf membalas beberapa pertanyaan di utas dengan nada yang membantu membaca ulang kait esainya. Seseorang menyebut judulnya berlebihan; ia menjawab "judul clickbait." Seseorang menanyakan janji berhenti berlangganan Claude; ia menjawab itu baru omongan, dan bahwa akun Claude yang stabil serta saluran pembayaran adalah aset. Seseorang khawatir ini hanya menjiplak video; ia menjawab: yang ditiru adalah teksturnya, daur ulang tetap boleh. Seseorang bilang akan mulai "menyuling" pipanya; ia menawarkan untuk membuka sumber. Ketika kuota Antigravity habis pada pagi 1 Desember, ia bahkan [menulis esai lain](https://x.com/leaf_sanren/status/2127711989682295062) tentang WorkBuddy, sebuah agen dalam negeri, dan menautkannya ke utas ini. Esai itu di luar cakupan tulisan ini; saya menyebutnya hanya sebagai kelanjutan yang ia sendiri tempelkan ke percakapan.
+
+Penutup esai 30 November merapikan ketiga cara ke dalam satu kalimat. Di Editroom, model itu harus memahami materi sebelum tahu ke mana meletakkannya. Saat membuat gerak, ia menggambar menurut sebuah repositori atau sebuah video. Saat memotong lisan, ia menonton 狗哥 sekali, lalu memecah seluruh gaya. "Kamu memberinya apa untuk dilihat, ia memotong menjadi apa." Perintah yang panjang, katanya, tidak seharga sebuah video acuan yang baik.
+
+Maka, sekarang, yang paling berharga dalam memotong video, menurutnya, bukan lagi mahir memakai Jianying. Yang berharga adalah **selera**: tahu apa yang tampak bagus, bisa menemukan acuan yang baik, lalu menonton sekali lagi di akhir. Sisanya, serahkan kepada Neon. Jika ada yang juga memotong sesuatu yang menarik dengan Gemini 4, ia meminta orang itu melempar hasilnya ke kolom komentar.
+
+<Callout type="info" title="📌 Apa yang esai ini katakan, dan apa yang tidak">
+Leaf tidak menyatakan bahwa Gemini 4 Neon secara resmi mengungguli Opus 5.5 di semua tes sunting, dan ia sendiri kemudian menyebut kait itu clickbait. Ia juga tidak menyatakan bahwa model selalu berhasil meniru gaya, atau bahwa daur ulang di luar tiruan setia sudah matang: dua hari sebelumnya ia justru menulis bahwa permintaan daur ulang lain hasilnya buruk. Yang ia tunjukkan adalah tiga alur kerja yang ia jalankan, dengan gambar, jebakan, dan templat, plus sebuah tesis: mata untuk melihat acuan, pada akhir 2026, lebih menentukan daripada pipa aturan yang ditulis mati.
+</Callout>
+
+* * *
+## 📋 Ringkasan Akhir: Klaim di Esai, dan Apa yang Bisa Dicek
+
+| Klaim atau gambar | Sumber | Apa yang bisa saya konfirmasi | Cara membacanya |
+| --- | --- | --- | --- |
+| Gemini 4 Neon memotong video lewat kode (HyperFrames) dan lewat tombol editor (Editroom MCP) | Esai 30 Nov 2026; [HyperFrames](https://github.com/heygen-com/hyperframes); [Editroom](https://github.com/robbietilton/Editroom) | Kedua proyek itu nyata dan aktif. HyperFrames 94.025 bintang, Editroom 1.574, pada 2 Des 2026 | Neon "tidak menghasilkan video" adalah pembedaan yang tepat: ia model bahasa, bukan Veo |
+| Neon unggul karena "langsung membaca video" | Esai; komentar di utas | Gemini memang mendukung pemahaman video native. Google menempatkan Neon di Antigravity sejak 18 Nov 2026 | Keunggulan mutlak atas Claude atau Codex tetap klaim penulis, bukan uji yang saya jalankan |
+| Carbon lebih baik untuk naskah, Neon untuk gerak | Merujuk @zjucat7 | Peta resmi Google menempatkan Neon di antara Carbon dan Hydrogen | Ini laporan kedua, bukan pengukuran saya |
+| Editroom 23 MB, Premiere 6,95 GB, MCP bawaan, lebih dari 40 tombol | [Pos Tilton, 24 Nov 2026](https://x.com/robbietilton/status/2125248682710954080) | Angka ukuran dan MCP ada di pos peluncuran. Situs: robbietilton.com/editroom | "40 lebih tombol" dan julukan "ancaman bagi CapCut" adalah kata Leaf; ukuran pemasang adalah klaim Tilton |
+| Lima atau sepuluh kursor menyeret linimasa tanpa tangan di tetikus | Video 29 Nov dan esai | Cuplikan antarmuka memperlihatkan beberapa kursor berlabel agen | Jumlah kursor dan durasi 19 detik adalah laporannya |
+| Dinding 20 gaya dalam 22 detik, plus pemeriksaan mandiri KEYFRAMES | Video dan gambar di esai | Video 22,5 detik ada di pos; gambar sebelum-sesudah ada | "20 gaya" adalah hitungan penulis |
+| Tiruan empat kolom Aura, tanpa perintah | [Aura, 27 Nov](https://x.com/aura_uniiiii/status/2126107363191234774); [tiruan Leaf, 28 Nov](https://x.com/leaf_sanren/status/2126625397966352487) | Kedua video ada; kait kalimatnya memang dipinjam | Ia sendiri menduga Three.js dan Blender tidak benar-benar dijalankan, dan menulis bahwa daur ulang non-tiruan hasilnya buruk |
+| Angka bintang repositori acuan | Esai, 30 Nov 2026 | Pada 2 Des: vibe-motion/skills 2.227 (ia: 2.059); hyperframes-launches 723 (704); video-shotcraft 24.036 (23.000) | Angkanya dekat, dan sudah naik sedikit dalam dua hari |
+| 狗哥 dipotong tangan, mutu pesanan komersial; Neon meniru palet dan irama, bukan bingkai | Esai; [pos Juli 2026](https://x.com/leaf_sanren/status/2082684917390205321); [gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) (2.076 bintang) | Skill kolase itu ada; video acuan ada | "Enam ganti gambar dalam 18 detik" dan pecahan aturan adalah laporannya |
+| SeeCut butuh seminggu untuk satu gaya, kini cukup satu acuan | [YeJe-cpu/SeeCut](https://github.com/YeJe-cpu/SeeCut) (525 bintang) | Ia memang penulis SeeCut | Ini penilaian penulis atas pipanya sendiri, bukan tes banding resmi |
+| Contoh 18 detik sempat tidak masuk esai | [Pos 1 Des 2026](https://x.com/leaf_sanren/status/2127723096878748133) | Ia sendiri yang menambalnya di utas | Detail 122 BPM dan 24 efek suara hanya muncul di pos tambahan |
+| "Bulan depan berhenti berlangganan Claude" | Kait pos; balasan di utas | Ia menyebutnya clickbait, dan mengatakan itu baru omongan | Jangan dibaca sebagai rencana langganan yang sudah diputuskan |
+| Alias `neon` dengan `--dangerously-skip-permissions` | Bagian 06 esai; [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli) (3.380 bintang) | Perintah `agy --model gemini-4-neon-high` sesuai dokumentasi CLI | Bendera itu memang melewati konfirmasi; ia sendiri menyarankan folder khusus |
+
+* * *
+## 🪞 Pertanyaan untuk Direfleksikan
+
+1. Jika "mata" model untuk menonton acuan lebih menentukan daripada pipa aturan yang ditulis mati, apa yang masih pantas disebut keahlian menyunting, dan apa yang tinggal menjadi keahlian memilih?
+2. Leaf membedakan menekan tombol di editor (hasilnya linimasa yang bisa dipoles manusia) dengan merender gerak dari kode (hasilnya berkas jadi). Kapan, bagi Anda, kontrol di tengah jalan lebih berharga daripada kecepatan sampai ke berkas akhir?
+3. Ia mengingatkan bahwa tiruan gaya bisa terlalu mirip, dan dua hari sebelumnya menulis bahwa daur ulang di luar tiruan setia masih buruk. Di mana batas antara belajar dari acuan dan hanya memindahkan kulit orang lain ke wajah baru?
+4. Perintah alias yang menyetujui semua operasi mempercepat tugas panjang, dan sekaligus membuka pintu perubahan berkas tanpa tanya. Apakah kemudahan itu sebanding dengan risikonya, di komputer yang sama dipakai untuk kerja lain?
+5. Kait "berhenti berlangganan Claude" menarik perhatian, lalu ia sendiri menyebutnya clickbait. Apakah tesis di tubuh esai, tentang acuan yang lebih berharga daripada perintah panjang, masih berdiri tanpa kait itu?
+
+* * *
+## 📚 Referensi dan Sumber
+
+### Sumber utama
+
+- Leaf Yeah! ([@leaf_sanren](https://x.com/leaf_sanren)), [*超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1*](https://x.com/leaf_sanren/status/2127390179979850070), 30 November 2026, pukul 20.11 WIB.
+- [Pos tambahan contoh 18 detik](https://x.com/leaf_sanren/status/2127723096878748133), 1 Desember 2026, dan [balasan yang menautkannya ke utas](https://x.com/leaf_sanren/status/2127739376000254263).
+- [Pos 29 November 2026](https://x.com/leaf_sanren/status/2126886367468605682) tentang Colab, MiniMax H3, dan lima kursor di Editroom.
+- [Tiruan empat gaya, 28 November 2026](https://x.com/leaf_sanren/status/2126625397966352487).
+- [Pos 30 Juli 2026](https://x.com/leaf_sanren/status/2082684917390205321) tentang video 狗哥.
+
+### Orang, pos, dan alat yang dirujuk di esai
+
+- Robbie Tilton, [pengumuman Editroom](https://x.com/robbietilton/status/2125248682710954080), 24 November 2026, dan situs [robbietilton.com/editroom](https://robbietilton.com/editroom).
+- Aura ([@aura_uniiiii](https://x.com/aura_uniiiii/status/2126107363191234774)), 27 November 2026, empat teknik untuk satu adegan.
+- 狗哥 ([@pyang1235005](https://x.com/pyang1235005)) dan skill [gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll).
+- 猫学长 ([@zjucat7](https://x.com/zjucat7)), termasuk [tutorial Douyin](https://v.douyin.com/oqIydHnUH94/) yang ditautkan Leaf.
+- [@VincentWei93](https://x.com/VincentWei93) / [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft).
+- [@xilo2991](https://x.com/xilo2991), tutorial A-roll dan B-roll yang disebut Leaf.
+- [HyperFrames](https://github.com/heygen-com/hyperframes), [hyperframes-launches](https://github.com/heygen-com/hyperframes-launches), [vibe-motion/skills](https://github.com/vibe-motion/skills), [SeeCut](https://github.com/YeJe-cpu/SeeCut), [Motion Face](https://motionface.cc/), dan [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli).
+- Google, [*Gemini 4 Neon in Google Antigravity*](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/), 18 November 2026, dan [dokumentasi model](https://antigravity.google/docs/models/).
+
+### Konteks tambahan
+
+- Latar belakang publik @leaf_sanren / YeJe-cpu, termasuk bio akun dan tiga proyek terbuka yang ia sebut sendiri.
+- Perbandingan ukuran pemasang Editroom versus Premiere, Resolve, dan iMovie, sebagaimana dituliskan Tilton, bukan sebagai pengukuran ulang.
+- Angka bintang GitHub yang saya catat pada 2 Desember 2026, WIB, sebagai pembanding angka di esai 30 November.
+- Balasan Leaf di utas, termasuk "judul clickbait" dan jawaban soal langganan Claude.
+
+<Callout type="info" title="📌 Batas riset ini">
+Saya tidak mengulang pemotongan di Editroom atau merender HyperFrames, dan tidak menonton setiap detik semua video sumber di luar cuplikan yang saya simpan sebagai gambar. Tutorial Douyin 猫学长 dan tutorial xilo tidak saya buka utuh; saya mengutipnya sebagaimana Leaf merujuknya. Jumlah "lebih dari 40" tombol MCP tidak saya hitung dari kode Editroom. Gambar di artikel ini adalah salinan lokal untuk keperluan kutipan dan pembahasan, dengan kredit di setiap keterangan, bukan materi yang saya klaim sebagai karya taman ini.
+</Callout>

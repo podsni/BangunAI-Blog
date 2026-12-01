@@ -258,6 +258,20 @@
     @apply rounded-2xl my-8;
   }
 
+  .prose-article figure.article-figure {
+    @apply my-8;
+  }
+
+  .prose-article .article-gallery figure.article-figure {
+    @apply my-0;
+  }
+
+  .prose-article figure.article-figure img,
+  .prose-article figure.article-figure video,
+  .prose-article figure.article-figure .article-figure__media {
+    @apply my-0 rounded-none;
+  }
+
   .prose-article table {
     @apply w-full text-sm;
   }

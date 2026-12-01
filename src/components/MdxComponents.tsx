@@ -6,6 +6,7 @@ import MermaidDiagram from "./MermaidDiagram";
 import YouTubeEmbed from "./YouTubeEmbed";
 import WikiLink from "./WikiLink";
 import Highlight from "./Highlight";
+import { Figure, Gallery, MarkdownImage } from "./ArticleMedia";
 
 // Detect mermaid code blocks (handles both raw MDX and rehype-pretty-code processed output)
 function PreBlock(props: ComponentPropsWithoutRef<"pre"> & { "data-language"?: string }) {
@@ -71,6 +72,11 @@ export const mdxComponents: MdxComponentRegistry = {
   // Highlight: <Highlight>text</Highlight>
   Highlight,
   mark: Highlight,
+
+  // Figures: <Figure src alt caption credit /> and plain markdown images
+  Figure: Figure as unknown as ComponentType<MdxComponentProps>,
+  Gallery: Gallery as unknown as ComponentType<MdxComponentProps>,
+  img: MarkdownImage as unknown as ComponentType<MdxComponentProps>,
 
   // Enhanced blockquote to detect Obsidian callout syntax
   blockquote: (props: { children?: ReactNode }) => {

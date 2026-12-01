@@ -1388,6 +1388,28 @@ export const articleMeta = [
     "readingTime": 94
   },
   {
+    "path": "./articles/antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren.mdx",
+    "slug": "antigravity-gemini-4-neon-tiga-cara-memotong-video-leaf-sanren",
+    "title": "Kenapa yang Satu Seperti Film, yang Lain Seperti PPT: Tiga Cara Memotong Video dengan Gemini 4 Neon",
+    "summary": "Pada 30 November 2026, Leaf Yeah! (@leaf_sanren) merilis tutorial panjang tentang cara memotong video dengan Antigravity dan Gemini 4 Neon: mengoperasikan Editroom lewat MCP, menulis dinding gerak dengan HyperFrames, dan meniru gaya jurnal visual dari satu video acuan. Artikel ini merangkum seluruh esainya, menampilkan gambar dan cuplikan dari sumbernya, lalu memisahkan hasil percobaannya dari klaim laboratorium, angka GitHub, dan bagian yang ia sendiri kemudian sebut judul clickbait.",
+    "type": "article",
+    "category": "Refleksi",
+    "tags": [
+      "gemini-4",
+      "neon",
+      "antigravity",
+      "editroom",
+      "hyperframes",
+      "video",
+      "vibe-motion",
+      "leaf-sanren",
+      "mcp",
+      "digital-human"
+    ],
+    "date": "2026-12-02T02:45:00",
+    "readingTime": 31
+  },
+  {
     "path": "./articles/apakah-fasisme-kembali-membaca-pola-kekuasaan-mitos-dan-krisis-demokrasi-di-abad-21.mdx",
     "slug": "apakah-fasisme-kembali-membaca-pola-kekuasaan-mitos-dan-krisis-demokrasi-di-abad-21",
     "title": "Apakah Fasisme Kembali? Membaca Pola Kekuasaan, Mitos, dan Krisis Demokrasi di Abad ke-21",

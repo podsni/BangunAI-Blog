@@ -1,6 +1,6 @@
 ---
 name: bangunai-blog-manager
-description: Use when managing BangunAI Blog content, automating blog workflows, and writing MDX articles with BangunAI conventions. Supports Obsidian-like features (callouts, mermaid, LaTeX, wikilinks, backlinks, graph view).
+description: Use when managing BangunAI Blog content, automating blog workflows, and writing MDX articles with BangunAI conventions. Supports Obsidian-like features (callouts, mermaid, LaTeX, wikilinks, backlinks, graph view, figures/lightbox).
 ---
 
 # BangunAI Blog Manager (Digital Garden + Content Workflow)
@@ -13,7 +13,7 @@ description: Use when managing BangunAI Blog content, automating blog workflows,
 Skill ini menggabungkan:
 - workflow custom untuk blog content (daily, fetch style, universal writer, logging, smart read)
 - MDX authoring untuk React-based digital garden
-- Obsidian-like features (callouts, mermaid diagrams, LaTeX math, wikilinks, backlinks)
+- Obsidian-like features (callouts, mermaid diagrams, LaTeX math, wikilinks, backlinks, figures with lightbox)
 - Auto-import system via `import.meta.glob`
 
 ---
@@ -265,7 +265,43 @@ Atau gunakan HTML tag:
 - Responsive iframe
 - Auto-aspect ratio 16:9
 
-### 7. Code Blocks (Shiki Syntax Highlighting)
+### 7. Figure, Gallery, dan Lightbox
+
+Gambar artikel disimpan lokal di `public/images/articles/<slug>/`, dioptimasi (WebP, lebar wajar, biasanya ≤ 1600px), lalu dipasang dengan komponen `Figure`. Jangan hotlink ke X/pbs atau CDN sumber, supaya gambar tidak hilang jika tautan aslinya pecah.
+
+```mdx
+<Figure
+  src="/images/articles/slug-artikel/01-cover.webp"
+  alt="Deskripsi singkat untuk aksesibilitas"
+  caption="Keterangan yang dibaca di bawah gambar."
+  credit="Nama pembuat atau sumber, tanggal"
+/>
+```
+
+**Perilaku:**
+- Responsif, `loading="lazy"`, sudut membulat, ramah tema terang/gelap
+- Keterangan (`caption`) dan kredit sumber (`credit`) opsional
+- Klik gambar membuka lightbox: perbesar, Esc atau klik luar untuk menutup, tombol tutup yang bisa di-fokus, panah kiri/kanan jika ada galeri
+- Video lokal juga didukung: `<Figure src="...mp4" type="video" poster="...webp" alt="..." />`
+
+**Gambar markdown biasa** memakai kulit yang sama. Atribut `title` menjadi caption:
+
+```mdx
+![Deskripsi singkat](/images/articles/slug-artikel/02-bagan.webp "Keterangan di bawah gambar")
+```
+
+**Galeri** untuk beberapa gambar berdampingan (lightbox-nya saling tersambung):
+
+```mdx
+<Gallery columns={2}>
+  <Figure src="/images/articles/slug/a.webp" alt="..." caption="Satu" credit="..." />
+  <Figure src="/images/articles/slug/b.webp" alt="..." caption="Dua" credit="..." />
+</Gallery>
+```
+
+`columns` bisa `2` atau `3`. Di layar sempit, galeri tetap satu kolom.
+
+### 8. Code Blocks (Shiki Syntax Highlighting)
 
 ````mdx
 ```typescript
@@ -960,6 +996,7 @@ title: "About|Now"
 | WikiLink | `<WikiLink to="slug" label="..." />` |
 | Highlight | `<Highlight>...</Highlight>` |
 | YouTube | `<YouTube url="..." title="..." />` |
+| Figure / gambar | `<Figure src alt caption credit />` atau `![alt](src "caption")`; galeri: `<Gallery>` |
 
 ### File Locations Cheatsheet
 
